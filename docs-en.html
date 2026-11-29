@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product guide · Aster</title>
+<meta name="description" content="Aster 是什么、怎么上手、能做什么、记忆与权限如何安排。">
+<link rel="icon" href="assets/mascot-light.png">
+<style>
+:root{
+  --bg:#ECECEC; --ink:#0A0A0A; --ink2:rgba(0,0,0,.62); --ink3:rgba(0,0,0,.34);
+  --line:rgba(0,0,0,.11); --red:#FF3B3B;
+  --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
+  --sans:"PingFang SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --mono:"SF Mono",ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 var(--sans);
+  -webkit-font-smoothing:antialiased;
+  background-image:radial-gradient(900px 600px at 78% -6%, rgba(255,59,59,.08), transparent 62%);}
+.wrap{max-width:780px;margin:0 auto;padding:0 26px}
+a{color:inherit}
+.top{padding:36px 0 0}
+.top a{font-size:13px;color:var(--ink2);text-decoration:none}
+.top a:hover{color:var(--ink)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(30px,4.4vw,46px);line-height:1.2;
+  margin:36px 0 12px;letter-spacing:.01em}
+.sub{color:var(--ink3);font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;margin-bottom:16px}
+.lead{color:var(--ink2);font-size:17px;line-height:1.9;margin:0 0 40px}
+h2{font-family:var(--serif);font-weight:600;font-size:22px;margin:56px 0 10px;letter-spacing:.01em}
+h2 .n{font-family:var(--mono);font-size:10.5px;letter-spacing:.2em;color:var(--ink3);margin-right:10px}
+p{color:var(--ink2);margin:0 0 14px}
+ol,ul{color:var(--ink2);margin:0 0 16px;padding-left:22px}
+li{margin:6px 0}
+li b{color:var(--ink);font-weight:600}
+code{font-family:var(--mono);font-size:13px;background:rgba(0,0,0,.05);
+  padding:2px 6px;border-radius:5px;color:var(--ink)}
+.card{background:rgba(255,255,255,.62);border:1px solid rgba(0,0,0,.07);border-radius:14px;
+  padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(0,0,0,.03),0 12px 30px -22px rgba(0,0,0,.22)}
+.card h3{margin:0 0 8px;font-size:15px;font-weight:600}
+.card p:last-child{margin-bottom:0}
+table{width:100%;border-collapse:collapse;margin:18px 0 22px;font-size:14px}
+th{text-align:left;font-weight:600;color:var(--ink3);font-family:var(--mono);font-size:10.5px;
+  letter-spacing:.14em;padding:0 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:bottom}
+td{padding:12px 12px 12px 0;border-bottom:1px solid var(--line);color:var(--ink2);vertical-align:top;line-height:1.7}
+td:first-child{color:var(--ink);font-weight:600;white-space:nowrap}
+hr{border:0;border-top:1px solid var(--line);margin:64px 0 0}
+footer{padding:36px 0 70px;color:var(--ink3);font-size:12.5px}
+footer a{color:var(--ink2);text-decoration:none;margin-right:18px}
+footer a:hover{color:var(--red)}
+.tag{display:inline-block;font-family:var(--mono);font-size:10px;letter-spacing:.14em;
+  color:var(--red);border:1px solid rgba(255,59,59,.3);border-radius:5px;padding:2px 7px;margin-left:8px}
+@media(max-width:640px){
+  table{font-size:13px}
+  td,th{padding-right:8px}
+  td:first-child{white-space:normal}
+}
+h3.grp{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:var(--red);
+  margin:34px 0 6px;font-weight:400}
+td.say{color:var(--ink);white-space:normal}
+.top{display:flex;justify-content:space-between;align-items:center}
+.lang{display:inline-flex;border:1px solid rgba(0,0,0,.14);border-radius:8px;overflow:hidden}
+.lang a{padding:3px 10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:#8b8b8b}
+.lang a.on{background:#FBE9EC;color:var(--red)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><a href="index.html">← Back</a>
+    <span class="lang"><a href="docs.html" data-lang="zh">中文</a><a href="docs-en.html" data-lang="en" class="on">EN</a></span>
+  </div>
+  <h1>Product guide</h1>
+  <div class="sub">WHAT IT IS · HOW TO START · WHAT IT DOES · WHERE DATA LIVES</div>
+
+  <p class="lead">Aster is a companion that lives on your own computer. It remembers what you say, does real work on your machine, and your phone is its remote window. Your data never passes through our servers, and there is no account to create.</p>
+
+  <h2><span class="n">01</span>What it is</h2>
+  <p>Compared with the usual chat products, three things differ:</p>
+  <ul>
+    <li><b>Memory lives on your machine.</b> Conversations, facts, moods and tasks all sit in one folder on your own computer; uninstall and they are gone. No cloud copy.</li>
+    <li><b>It grows.</b> Blank on the first day. After that, every conversation leaves something behind — your hours, your tastes, the dates you care about, the things you said.</li>
+    <li><b>It can do things.</b> Reading files, writing documents, tidying folders, running commands, looking things up — all on your machine. Every step leaves a trace you can review and undo.</li>
+  </ul>
+
+  <h2><span class="n">02</span>Getting started</h2>
+  <div class="card">
+    <h3>Desktop<span class="tag">the only place data lives</span></h3>
+    <ol>
+      <li>Download the installer for your platform and install. If the system blocks the first launch, choose “Open Anyway” or “Run Anyway” as prompted.</li>
+      <li>On launch it shows a six-digit code and a QR code for your phone to connect.</li>
+      <li>Pick a model under Settings → Model: a local model, or your own cloud API key.</li>
+    </ol>
+  </div>
+  <div class="card">
+    <h3>Phone</h3>
+    <ol>
+      <li>Your phone and computer are on the same network; if not, the phone must be able to reach the computer.</li>
+      <li>Scan the code, or type the six digits shown on the computer.</li>
+      <li>It opens on the chat page and reconnects automatically next time.</li>
+    </ol>
+    <p>By default the phone runs no model — it is a window back to your computer. When it cannot connect you can still read recent messages, or leave a line that syncs once the connection returns.</p>
+    <p>There is an optional switch: enter your own cloud key on the phone (off by default). With it on, when the computer is unreachable the cloud can answer first, and that reply is marked “temporary version on the phone” — it carries only a small slice of recent memory and is not quite the same as the one on your computer. Once reconnected, that stretch of conversation comes back with it. The key stays on the phone; when this is on, requests go straight from the phone to the model provider.</p>
+  </div>
+
+    <h2><span class="n">03</span>What it does, and when you would use it</h2>
+  <p>Grouped by purpose. The left column is something you can simply say; the middle column is what actually happens; the right column is the work it saves you.</p>
+
+  <h3 class="grp">System and settings</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Switch the system to dark mode, and drop the volume and brightness a little”</td><td>Calls appearance, then volume, recording each original value</td><td>No clicking through system settings, no remembering what it was before</td></tr>
+    <tr><td class="say">“Keep it from sleeping this week, I'm exporting a cut”</td><td>Writes a sleep-prevention assertion, reversible when done</td><td>No editing the power plan on the fly, and no forgetting to turn it back</td></tr>
+    <tr><td class="say">“Save screenshots to a Screenshots folder on the desktop by default”</td><td>Rewrites the screenshot path and format</td><td>No moving files by hand every time</td></tr>
+    <tr><td class="say">“Show hidden files and extensions in Finder”</td><td>Flips two display switches, with a trace you can undo</td><td>No shortcut to memorise, no hunting through menus</td></tr>
+  </table>
+
+  <h3 class="grp">Files</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Find the PDF contract I signed with Xiao Wang last month”</td><td>Searches by content, not filename</td><td>Forgotten filename, forgotten folder — still found</td></tr>
+    <tr><td class="say">“The desktop is a mess, sort it by type”</td><td>Lists, groups, produces a plan; deletions wait for your nod</td><td>No dragging one by one, and nothing deleted by accident</td></tr>
+    <tr><td class="say">“Pull the duplicate photos out of this folder”</td><td>Compares content and dimensions, lists the duplicates</td><td>No flipping through them by eye</td></tr>
+    <tr><td class="say">“Show me what's eating space on this disk”</td><td>Scans and lists the biggest items</td><td>No drilling into folders to check sizes</td></tr>
+  </table>
+
+  <h3 class="grp">Writing and editing</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Draft a weekly report from this month's notes”</td><td>Reads the material, outlines, then writes</td><td>No gathering material before you can start</td></tr>
+    <tr><td class="say">“Turn the key clauses of this contract into a table”</td><td>Reads the PDF body, extracts into a table</td><td>No copy-paste and manual layout</td></tr>
+    <tr><td class="say">“Change this line of code, only this spot”</td><td>Locates and replaces, bounded and revertible</td><td>No fear of the whole file being rewritten</td></tr>
+  </table>
+
+  <h3 class="grp">Lookups</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“How long does the battery on this model last?”</td><td>Searches the web, answers with sources</td><td>No comparing tabs yourself</td></tr>
+    <tr><td class="say">“Find the rate-limit rules for this API”</td><td>Searches first, then fetches the page body</td><td>No sorting ads from second-hand retellings</td></tr>
+  </table>
+
+  <h3 class="grp">Daily life</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Remind me to call the client at ten tomorrow”</td><td>Parses the time, writes the schedule, notifies you</td><td>No alarm plus a note somewhere else</td></tr>
+    <tr><td class="say">“I'm in Shanghai next week, keep an eye on the timing”</td><td>Recognises place and time, adds the travel margin</td><td>No working out when to leave by hand</td></tr>
+    <tr><td class="say">“What did I do today?”</td><td>Reads today's records, lists them in order</td><td>No reconstructing it afterwards</td></tr>
+  </table>
+
+  <h3 class="grp">Phone and other screens</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Let me glance at the progress on my phone before I head out”</td><td>The phone connects to the computer and reads the same record</td><td>No carrying the laptop around</td></tr>
+    <tr><td class="say">“Note this down while I'm out”</td><td>Stored on the phone when disconnected, synced on reconnect</td><td>No waiting until you're back at the desk</td></tr>
+  </table>
+
+  <h3 class="grp">Extensions</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Turn the monthly invoice summary into a skill”</td><td>Generates the script, shows you source and permissions first, installs after you agree</td><td>No repeating the same instructions every month</td></tr>
+    <tr><td class="say">“Install a skill someone wrote on GitHub”</td><td>Fetches manifest and source, enables it after you agree, every call traced</td><td>No editing files to put it in place</td></tr>
+  </table>
+
+  <p class="note"><b>New in 2026-11-29:</b> say “make an 8-second vertical video about X” and Aster drafts a shot plan,
+renders it, verifies it, and drops it in your output folder. The studio lets you edit a shot, export a second
+aspect ratio, or re-render after a one-line change. Reference-video remakes are not supported yet.</p>
+  <h2><span class="n">04</span>Memory and data</h2>
+  <ul>
+    <li><b>Where it lives.</b> On macOS:<code>~/Library/Application Support/Aster/memory</code>; on Windows:<code>%APPDATA%\Aster\memory</code>.</li>
+    <li><b>It fades.</b> Old things dim with time and come back when mentioned; nothing vanishes silently and nothing is force-deleted.</li>
+    <li><b>It is portable.</b> Settings → Export memory packs everything; import it on another machine and carry on.</li>
+    <li><b>It can be erased.</b> Deleting that folder erases everything; to drop a single item, forget it one by one on the memory page.</li>
+  </ul>
+
+  <h2><span class="n">05</span>Permissions</h2>
+  <p>There are three permission levels, the narrowest read-only. Three kinds of action always ask you first, at any level:</p>
+  <ul>
+    <li><b>Deleting</b> — irreversible, always asked.</li>
+    <li><b>Sending out</b> — messages and mail cannot be recalled once sent.</li>
+    <li><b>Spending money</b> — generating images, calling paid models, anything that costs.</li>
+  </ul>
+  <p>Everything else inside the machine — reading, writing, running — follows the level you chose in settings, and leaves a record afterwards.</p>
+
+  <h2><span class="n">06</span>Questions</h2>
+  <div class="card">
+    <h3>Does it use the network?</h3>
+    <p>Only when you ask it to look something up, when you choose a cloud model, or when you turn on your own key on the phone. With the phone key on, requests go straight from the phone to the provider; otherwise conversations never pass through our servers.</p>
+  </div>
+  <div class="card">
+    <h3>Do I pay again on a new computer?</h3>
+    <p>No. Export memory, import it on the new machine; models and keys are configured on your side.</p>
+  </div>
+  <div class="card">
+    <h3>Does it speak too often, or too rarely?</h3>
+    <p>Adjust it under Settings → Notifications. Proactive frequency follows the relationship — the longer you know each other, the closer the rhythm.</p>
+  </div>
+  <div class="card">
+    <h3>Can I keep it from getting file access?</h3>
+    <p>Yes. The narrowest level is read-only, and deleting, sending out and spending still ask every time.</p>
+  </div>
+  <div class="card">
+    <h3>What if the phone will not connect?</h3>
+    <p>Check in order: is the computer still running, are both on the same network, has the six-digit code expired (ten minutes), is port<code>8777</code>blocked by a firewall.</p>
+  </div>
+
+  <hr>
+  <footer>
+    <a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
+    <div style="margin-top:12px">© 2026 Aster · memory and mood live on your machine</div>
+  </footer>
+</div>
+
+<script>
+/* 中英切换：同一页、同一套结构，只换文字（2026-11-27 P2-2）
+   每个文本节点记一份原文（WeakMap），切回中文直接还原，不靠反查。 */
+const EN = {
+ "← 返回": "← Back",
+ "产品说明": "Product guide",
+ "Aster 是一个装在自己电脑上的陪伴体。它记得你说过的话，能替你在本机动手做事，手机是它的远程窗口。数据不经过我们的服务器，也不需要注册账号。": "Aster is a companion that lives on your own computer. It remembers what you say, can do things on this machine for you, and your phone is its remote window. Your data never passes through our servers, and there are no accounts to create.",
+ "它是什么": "What it is",
+ "与常见的对话产品相比，差别在三处：": "Compared with the usual chat product, there are three differences:",
+ "记忆存在本机。": "Memory stays on this machine.",
+ "对话、事实、情绪与任务都落在你自己电脑上的一个目录里；卸载即清除，没有云端副本。": "Conversations, facts, moods and tasks all live in one folder on your own computer. Uninstall it and they are gone; there is no cloud copy.",
+ "它会长。": "It grows.",
+ "初装时一无所知；此后每一次交谈都会留下一点东西——作息、口味、交付的节点、你说过的话。": "On the first day it knows nothing. Every conversation after that leaves something behind: your hours, your tastes, the things you were waiting on, the words you used.",
+ "它能动手。": "It can act.",
+ "读文件、写文档、整理目录、运行命令、查资料，都在本机执行；每一步留痕，可回看，可撤回。": "Reading files, writing documents, tidying folders, running commands, looking things up — all of it happens on this machine. Every step leaves a trace you can review and undo.",
+ "上手": "Getting started",
+ "电脑端": "On the computer",
+ "唯一存数据处": "the only place data lives",
+ "下载对应平台的安装包并安装；首次打开若被系统拦截，按提示选择「仍要打开」或「仍要运行」。": "Download the installer for your platform and install it. If the system blocks the first launch, choose “Open anyway” or “Run anyway” as prompted.",
+ "启动后界面会给出六位码与二维码，供手机连接使用。": "Once it starts, the window shows a six-digit code and a QR code for your phone to connect with.",
+ "在「设置 → 模型」中选定模型：本机模型，或填入自己持有的云端密钥。": "Under Settings → Model, pick a model: the local one, or enter a cloud key of your own.",
+ "手机端": "On the phone",
+ "手机与电脑处于同一网络；不在同一网络时，需能访问到电脑。": "The phone and the computer should be on the same network; if they are not, the phone still needs a route to the computer.",
+ "扫码，或输入电脑上的六位码。": "Scan the code, or type the six-digit code shown on the computer.",
+ "连上后进入对话页；再次打开会自动重连。": "It opens the chat once connected, and reconnects on its own next time.",
+ "手机默认不运行模型，是连回电脑的一扇窗。连不上时仍可查看最近的对话，也可先留一句，待连上后自动同步。": "By default the phone runs no model; it is a window back to the computer. When it cannot reach the computer you can still read recent messages, or leave one and let it sync when the link is back.",
+ "另有一个可选项：在手机上填入自己的云端密钥（默认关闭）。开启后，电脑不可达时可先由云端代答，该回复会标注为「手机上的临时版」——它只带少量近期记忆，与电脑上的它并不完全相同。连回电脑后，这段对话会一并带回。密钥只存在手机本地；开启时的请求直接发往模型提供方，不经过我们的服务器。": "There is one optional extra: a cloud key entered on the phone (off by default). With it on, when the computer is unreachable the cloud can answer first, and that reply is marked as “the temporary phone version” — it carries only a little recent memory and is not quite the same entity as the one on the computer. Once the phone reconnects, that stretch of conversation comes back with it. The key is stored only on the phone; requests go straight to the model provider, never through our servers.",
+ "核心功能与使用场景": "What it does, and when to use it",
+ "以下按用途分为若干组。左列是你可以直接说出口的话，中列是它实际上做了什么，右列是这件事原本要花的功夫。": "These are grouped by purpose. The left column is what you can simply say out loud; the middle is what it actually does; the right is the effort it saves you.",
+ "系统与设置": "System and settings",
+ "你可以这么说": "You can say",
+ "背后发生了什么": "What happens",
+ "省掉的麻烦": "What it saves",
+ "「把系统调成深色，音量和屏幕亮度顺手降一点」": "“Switch to dark mode and nudge the volume and brightness down”",
+ "按顺序调用外观、音量两项，各自记下原值": "Calls appearance and volume in order, remembering the original values",
+ "不必逐页翻系统设置，也不必记住原来是什么": "No paging through system settings, and no need to remember what it was",
+ "「这周别让它自动休眠，我在导片子」": "“Keep it awake this week, I'm exporting video”",
+ "写入防休眠，结束时可撤销": "Sets sleep prevention, reversible when you're done",
+ "不必临时改电源计划，也不会忘关": "No temporary power-plan edits, and nothing left switched on",
+ "「截图默认存到桌面的「截图」文件夹」": "“Save screenshots to a Screenshots folder on the desktop by default”",
+ "改写截图保存路径与格式": "Changes the screenshot save path and format",
+ "不必每次手动移动文件": "No moving files by hand every time",
+ "「Finder 里把隐藏文件和扩展名都显示出来」": "“Show hidden files and file extensions in Finder”",
+ "改写两项显示开关，留痕可撤销": "Flips two display switches, with a trace you can undo",
+ "不必记住快捷键，也不用查在哪一级菜单": "No remembering shortcuts, no hunting through menus",
+ "文件处理": "Files",
+ "「找一下上个月跟小王签的那份 PDF 合同」": "“Find the PDF contract I signed with Wang last month”",
+ "按内容检索，不依赖文件名": "Searches by content, not by file name",
+ "文件名忘了、放在哪个目录忘了，照样找得到": "Forgotten names and forgotten folders no longer matter",
+ "「桌面太乱了，按类型归档」": "“The desktop is a mess, sort it by type”",
+ "列举、归类、生成清单，删除动作等你确认": "Lists, sorts and writes a manifest; deletions wait for your okay",
+ "不必逐个拖拽，也不会误删": "No dragging one by one, and no accidental deletes",
+ "「把这个文件夹里重复的照片挑出来」": "“Pick out the duplicate photos in this folder”",
+ "比对内容与尺寸，列出重复项": "Compares content and size, then lists the duplicates",
+ "不必一张张翻看比对": "No flipping through them one at a time",
+ "「看看这块盘上哪些文件最占地方」": "“Show me what's eating space on this disk”",
+ "扫描并列出最大的若干项": "Scans and lists the largest items",
+ "不必一层层点进去看属性": "No clicking into folder after folder for properties",
+ "写与改": "Writing and editing",
+ "「按这个月的记录出一版周报」": "“Draft this month's weekly report from my notes”",
+ "读取素材，出提纲，再成稿": "Reads the material, outlines, then writes",
+ "不必先整理素材再动笔": "No tidying the source material before you can start",
+ "「把这份合同里的关键条款摘成一张表」": "“Pull the key clauses of this contract into a table”",
+ "读 PDF 正文，按要求抽取成表格": "Reads the PDF body and extracts it into a table",
+ "不必复制粘贴再手工排版": "No copy-paste and hand formatting",
+ "「改一下这行代码，只改这一处」": "“Change this line of code, just this one place”",
+ "定位后替换，改动范围可控，可回滚": "Locates and replaces; the change stays scoped and can be rolled back",
+ "不必担心整篇被重写": "No fear that the whole file got rewritten",
+ "查资料": "Looking things up",
+ "「这个型号的电池能撑多久」": "“How long does this model's battery last”",
+ "联网检索，答案附出处": "Searches the web and cites where the answer came from",
+ "不必在多个标签页里自己比对": "No comparing tabs yourself",
+ "「查清楚这个接口的限流规则」": "“Nail down this API's rate limits”",
+ "先检索，再取正文": "Searches first, then reads the source",
+ "不必分辨哪些是广告或二手转述": "No sorting ads and second-hand summaries from the real thing",
+ "过日子": "Daily life",
+ "「明天十点提醒我给客户回电话」": "“Remind me to call the client at ten tomorrow”",
+ "识别时间，写入日程，到点推送": "Reads the time, writes it to the schedule, nudges you when it's due",
+ "不必自己设闹钟再记在别处": "No alarm plus a note somewhere else",
+ "「下周去上海出差，帮我看着点时间」": "“I'm in Shanghai next week, keep an eye on my timing”",
+ "认出地点与时间，提前计入路程": "Recognises place and time, and budgets travel in advance",
+ "不必自己算提前多久出门": "No mental arithmetic on when to leave",
+ "「今天都干了些什么」": "“What did I get done today”",
+ "读当天记录，按时序列出": "Reads today's log and lists it in order",
+ "不必事后回忆": "No reconstructing it afterwards",
+ "手机与多端": "Phone and multiple devices",
+ "「出门前让我在手机上看一眼进度」": "“Let me check progress on my phone before I head out”",
+ "手机上连接到电脑，读到同一份记录": "The phone connects to the computer and reads the same record",
+ "不必把电脑带在身上": "No carrying the laptop around",
+ "「在外面先把这句记下」": "“Note this down while I'm out”",
+ "断连时存在手机，连上后自动同步": "Stored on the phone while disconnected, synced when the link returns",
+ "不必等回到电脑前再补记": "No waiting until you're back at the desk",
+ "扩展": "Extensions",
+ "「把每月汇总发票这件事做成一个技能」": "“Turn the monthly invoice round-up into a skill”",
+ "生成技能脚本，先给你看源码与权限，确认后装入": "Writes the skill, shows you the source and permissions, installs only after you confirm",
+ "不必每月重复同样的交代": "No repeating the same briefing every month",
+ "「从 GitHub 装一个别人写的技能」": "“Install a skill someone else wrote from GitHub”",
+ "拉取清单与源码，确认后启用，调用留痕": "Fetches the file list and source; enables only after you confirm, and logs each call",
+ "不必自己改文件放进去": "No editing files into place yourself",
+ "记忆与数据": "Memory and data",
+ "存放位置。": "Where it lives.",
+ "macOS 为": "On macOS:",
+ "；Windows 为": "; on Windows:",
+ "会淡忘。": "It fades.",
+ "旧事随时间变淡，被提起时复现；不会悄无声息地消失，也不会硬性删除。": "Old things grow faint with time and come back when mentioned; nothing vanishes silently and nothing is hard-deleted.",
+ "可带走。": "It travels.",
+ "「设置 → 导出记忆」打包迁移，换一台机器后继续使用。": "Settings → Export memory packs it up, so you can carry on from another machine.",
+ "可清除。": "It can be cleared.",
+ "删掉该目录即为彻底清除；只删某一条，则在记忆页逐条忘掉。": "Delete that folder and it is gone for good; to drop a single item, forget it from the memory page.",
+ "权限": "Permissions",
+ "权限分三档，最窄一档只能读取。以下三类动作在任何档位下都必须先经你确认：": "There are three levels, the narrowest read-only. Three kinds of action always need your confirmation, at any level:",
+ "删除": "Deleting",
+ "——不可逆，必先询问。": " — irreversible, so it always asks first.",
+ "对外发送": "Sending out",
+ "——消息、邮件等一旦发出无法收回。": " — messages and mail cannot be taken back once sent.",
+ "花钱": "Spending",
+ "——生图、调用付费模型等产生费用的动作。": " — image generation, paid model calls, anything that costs money.",
+ "其余在本机范围内的读写与执行，按你在设置中选定的档位放行，并在事后留下记录。": "Everything else — reads, writes and commands within this machine — runs at the level you chose, and leaves a record afterwards.",
+ "常见问题": "Questions",
+ "会联网吗？": "Does it go online?",
+ "仅在你让它查资料、你选用云端模型，或你在手机上开启了自己的密钥时。开启手机密钥后，请求从手机直连模型提供方；除此之外，对话内容不经过我们的服务器。": "Only when you ask it to look something up, when you choose a cloud model, or when you turn on your own key on the phone. With the phone key on, requests go from the phone straight to the provider; otherwise your conversations never pass through our servers.",
+ "换电脑是否需要重新付费？": "Do I pay again when I change computers?",
+ "不需要。用「导出记忆」打包，在新机器上导入即可；模型与密钥自行配置。": "No. Export your memory, import it on the new machine; you configure the model and key yourself.",
+ "它主动说话过于频繁或过于稀少？": "It speaks up too often, or too rarely?",
+ "在「设置 → 通知」中调整。主动的频率随关系而变化，相处越久越密。": "Adjust it under Settings → Notifications. How often it reaches out follows the relationship; the longer you spend together, the closer it gets.",
+ "能否不给它文件权限？": "Can I keep it away from my files?",
+ "可以。最窄一档只能读取；删除、外发与花钱仍会逐次询问。": "Yes. The narrowest level is read-only; deleting, sending and spending still ask every time.",
+ "手机连不上怎么办？": "The phone won't connect — what now?",
+ "依次核对：电脑是否仍在运行、两端是否处于同一网络、六位码是否过期（十分钟有效）、防火墙是否拦截了": "Check in order: is the computer still running, are both on the same network, has the six-digit code expired (it is good for ten minutes), and has a firewall blocked port ",
+ "端口。": ".",
+ "首页": "Home",
+ "隐私政策": "Privacy",
+ "用户协议": "Terms",
+ "© 2026 Aster · 记忆与情绪存于本机": "© 2026 Aster · memory and mood stay on this machine"
+};
+const ORIG = new Map();
+const ZH_BY_TEXT = {};
+function collect(root) {
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);
+  let n;
+  while ((n = w.nextNode())) {
+    if (!n.nodeValue || !n.nodeValue.trim()) continue;
+    if (n.parentElement && n.parentElement.closest('.lang')) continue;
+    ORIG.set(n, n.nodeValue);
+    const t = n.nodeValue.trim();
+    if (/[\u4e00-\u9fa5]/.test(t)) ZH_BY_TEXT[t] = n.nodeValue;
+  }
+}
+let LANG = 'en';   // 每个文件固定一种语言，不再用 localStorage 覆盖
+function applyLang(lang) {
+  LANG = lang;
+  document.querySelectorAll('.lang a').forEach((a) => a.classList.toggle('on', a.dataset.lang === lang));
+  document.documentElement.lang = lang === 'en' ? 'en' : 'zh-CN';
+  ORIG.forEach((orig, node) => {
+    const t = orig.trim();
+    if (lang === 'en') {
+      const e = EN[t];
+      node.nodeValue = (e != null) ? orig.replace(t, e) : orig;
+    } else {
+      node.nodeValue = orig;
+    }
+  });
+  document.title = lang === 'en' ? 'Product guide · Aster' : '产品说明 · Aster';
+}
+collect(document.body);
+document.querySelectorAll('.lang a').forEach((a) => { a.onclick = () => applyLang(a.dataset.lang); });
+applyLang(LANG);
+</script>
+</body>
+</html>
