@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aster · 一处数字个体的栖息之所</title>
+<meta name="description" content="Aster：能记住、会长大、数据归你的对话个体。Mac、Windows、手机网页版，记忆可导出可迁移。">
+<meta name="theme-color" content="#f6f5f3">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z' fill='none' stroke='%23e8173d' stroke-width='1.6'/></svg>">
+<style>
+  :root{--pink:#e8173d;--ink:#1b1b1e;--muted:#7a7a80;--line:rgba(20,20,25,.08);--bg:#f6f5f3}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,'PingFang SC','Helvetica Neue',Arial,sans-serif;
+    -webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  header{position:sticky;top:0;z-index:10;background:rgba(246,245,243,.86);
+    backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:12px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.26em;font-size:14px}
+  .logo svg{width:22px;height:22px;stroke:var(--pink)}
+  .nav .sp{flex:1}
+  .nav a.lnk{font-size:13px;color:var(--muted);margin-left:22px}
+  .nav a.lnk:hover{color:var(--ink)}
+  .lang{font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;
+    padding:6px 12px;cursor:pointer;background:#fff}
+
+  .hero{padding-block:96px 72px;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+  #top h1{margin:0 0 18px;font-size:44px;line-height:1.28;letter-spacing:-.01em;font-weight:600}
+  #top h1 em{font-style:normal;color:var(--pink)}
+  .hero p.lede{margin:0 0 28px;font-size:15.5px;line-height:2;color:#4a4a50;max-width:34em}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;
+    background:var(--pink);color:#fff;font-size:14px;box-shadow:0 10px 24px rgba(232,23,61,.22)}
+  .btn.ghost{background:#fff;color:var(--ink);border:1px solid rgba(20,20,25,.12);box-shadow:none}
+  .note{margin-top:16px;font-size:12px;color:var(--muted)}
+  .art{display:grid;place-items:center}
+  #heroHelix{width:440px;height:440px;max-width:100%;display:block;
+    filter:drop-shadow(0 20px 60px rgba(232,23,61,.14))}
+
+  section{padding:64px 0;border-top:1px solid var(--line)}
+  h2{margin:0 0 10px;font-size:13px;letter-spacing:.22em;color:var(--pink);font-weight:600}
+  h3{margin:0 0 22px;font-size:26px;font-weight:600;letter-spacing:-.01em}
+  .lead{font-size:14.5px;line-height:2;color:#4a4a50;max-width:46em}
+
+  .manifesto{background:transparent;border:0;border-radius:0;padding:0;
+    box-shadow:0 12px 34px rgba(20,20,25,.05);max-width:760px}
+  .manifesto p{margin:0 0 14px;font-size:14.5px;line-height:2;color:#33333a}
+  .manifesto p.key{color:var(--ink);font-weight:500}
+  .manifesto .sig{color:var(--muted);font-size:12.5px;margin:18px 0 0}
+
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:24px;
+    box-shadow:0 6px 18px rgba(20,20,25,.04);display:flex;flex-direction:column;min-height:220px}
+  .card b{font-size:16px;font-weight:600}
+  .card .tag{margin-top:6px;font-size:11.5px;color:var(--pink);letter-spacing:.06em}
+  .card p{margin:12px 0 18px;font-size:13.5px;line-height:1.95;color:#5a5a60;flex:1}
+  .card .dl{font-size:13px;color:var(--pink)}
+  .card .dl span{color:var(--muted);font-size:12px}
+
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;counter-reset:s}
+  .step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .step .n{width:26px;height:26px;border-radius:9px;background:var(--pink);color:#fff;
+    display:grid;place-items:center;font-size:12.5px;margin-bottom:12px}
+  .step b{display:block;margin-bottom:8px;font-size:14.5px}
+  .step p{margin:0;font-size:13px;line-height:1.9;color:#5a5a60}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+  ul.plain{margin:0;padding-left:18px;font-size:13.5px;line-height:2.1;color:#4a4a50}
+  ul.plain li::marker{color:var(--pink)}
+
+  details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:10px}
+  details summary{cursor:pointer;font-size:14px;font-weight:500}
+  details p{margin:10px 0 0;font-size:13.5px;line-height:1.95;color:#5a5a60}
+
+  footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:12.5px;color:var(--muted)}
+  footer .row{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+  footer a:hover{color:var(--ink)}
+
+
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding-block:56px 40px}
+    #top h1{font-size:32px}
+    .orb{width:180px;height:180px;border-radius:26px}
+    .grid,.how,.two{grid-template-columns:1fr}
+    h3{font-size:21px}
+  }
+
+
+  /* 截图轮播 */
+  .shots{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;
+    padding:6px 2px 14px;scrollbar-width:none}
+  .shots::-webkit-scrollbar{display:none}
+  .shot{flex:0 0 auto;width:258px;margin:0;scroll-snap-align:center;
+    background:#fff;border:1px solid var(--line);border-radius:20px;padding:8px 8px 10px;
+    box-shadow:0 10px 28px rgba(20,20,25,.06);transition:transform .25s ease}
+  .shot:hover{transform:translateY(-3px)}
+  .shot img{width:100%;display:block;border-radius:14px}
+  .shot.wide{width:auto;padding:8px}
+  .shot.wide img{border-radius:12px}
+  .shot figcaption{margin-top:8px;text-align:center;font-size:12px;color:var(--muted)}
+  .shotBlock{margin-bottom:26px}
+  .shotLabel{margin:0 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .shotLabel b{font-size:14px;color:var(--pink);font-weight:600}
+  .shotLabel span{font-size:12.5px;color:var(--muted)}
+  .shotNav{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px}
+  #shots .shotNav button{display:grid;place-items:center;width:auto;height:auto;border-radius:0;
+    border:0!important;background:transparent!important;box-shadow:none!important;
+    color:rgba(245,244,242,.55);line-height:1;padding:2px 6px;
+    background:#fff;color:#c8143a;font-size:16px;line-height:1;cursor:pointer}
+  .shotNav button:disabled{opacity:.28;cursor:default}
+  .shotNav button:hover{color:#fff}
+  .shotNav .dots{display:flex;gap:8px;align-items:center}
+  .dots{display:flex;gap:6px}
+  .dots i{width:6px;height:6px;border-radius:50%;background:rgba(232,23,61,.25);display:block}
+  .dots i.on{background:var(--pink);width:16px;border-radius:3px}
+  @media (max-width:640px){
+    .shot{width:68vw}
+    .shot.wide{width:86vw}
+    .shots{gap:12px;margin:0 -18px;padding:6px 18px 14px}
+  }
+
+  /* ===== 手机 ===== */
+  @media (max-width:640px){
+    .wrap{padding:0 18px}
+    .nav{height:56px;gap:8px}
+    .nav a.lnk{display:none}
+    .hero{padding-block:28px 8px;gap:18px}
+    #top h1{font-size:30px;line-height:1.32;margin-bottom:14px}
+    .hero p.lede{font-size:14.5px;line-height:1.9;margin-bottom:20px}
+    .cta{gap:10px}
+    .btn{padding:11px 18px;font-size:13.5px}
+    .note{margin-top:12px;font-size:11.5px}
+    #heroHelix{width:230px;height:230px;margin:0 auto}
+    .art{order:-1}
+    section{padding:40px 0}
+    h3{font-size:20px;margin-bottom:16px}
+    .lead{font-size:14px;line-height:1.9}
+    .manifesto{padding:22px 18px 18px;border-radius:16px}
+    .manifesto p{font-size:13.5px;line-height:1.95}
+    .grid,.how,.two{gap:12px}
+    .card{padding:18px;min-height:0}
+    .card p{font-size:13px;margin:10px 0 14px}
+    .step{padding:18px}
+    details{padding:14px 15px}
+    details summary{font-size:13.5px}
+    footer{padding:24px 0 36px}
+    footer .row{gap:12px;font-size:12px}
+    .chips-line{flex-wrap:wrap}
+  }
+  @media (max-width:380px){
+    #top h1{font-size:26px}
+    #heroHelix{width:200px;height:200px}
+  }
+
+  /* —— 视觉精修 2026-11-11 —— */
+  :root{
+    --ink:#141416; --ink-2:#4a4a50; --ink-3:#8c8c92;
+    --paper:#f6f5f3; --line:rgba(20,20,25,.08);
+    --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",Georgia,serif;
+  }
+  html{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{
+    font-family:-apple-system,'PingFang SC','Helvetica Neue',Arial,sans-serif;
+    color:var(--ink);
+    background:
+      radial-gradient(1200px 600px at 70% -10%, rgba(232,23,61,.05), transparent 60%),
+      var(--paper);
+  }
+  h1{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.12;
+     font-size:clamp(38px,5.2vw,68px)}
+  h1 em{font-style:normal;color:var(--pink)}
+  h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,3vw,36px);
+     letter-spacing:.01em;line-height:1.25}
+  p,li{font-size:16.5px;line-height:1.85;color:var(--ink-2)}
+  .eyebrow, section > .wrap > h2 + p{letter-spacing:.02em}
+  section{padding:96px 0;border-top:1px solid var(--line)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px}
+  .card{border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,20,25,.03),0 12px 32px rgba(20,20,25,.05)}
+  .shot{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;
+        box-shadow:0 2px 6px rgba(20,20,25,.05),0 24px 48px rgba(20,20,25,.08)}
+  .shot img{display:block;width:100%}
+  .shot figcaption{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  @media (max-width:640px){ section{padding:64px 0} p,li{font-size:15.5px} }
+
+  /* —— 版式二改 2026-11-11 下午 —— */
+  /* 首屏做满一屏 */
+  #top{ display:block; }
+  #top > .heroInner{ min-height:calc(76vh - 68px); }
+  #top > .heroInner{
+    display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;
+    max-width:1120px;margin:0 auto;padding:76px 28px 24px;width:100%}
+  #top h1{font-size:clamp(44px,6vw,84px);line-height:1.06;letter-spacing:-.03em}
+  #top .lede{max-width:52ch;margin-top:26px;font-size:17px;line-height:1.9;color:var(--ink-2)}
+  #top .cta{margin-top:38px;display:flex;gap:12px}
+  #top .note{margin-top:22px;font-size:12.5px;letter-spacing:.06em;color:var(--ink-3)}
+  #top .art{display:flex;justify-content:center;align-items:center}
+  #top .art canvas{width:min(46vw,520px);height:auto;opacity:.95}
+
+  /* 章节：小号英文标签 + 衬线大字 + 细线 */
+  section{border-top:1px solid var(--line)}
+  section > .wrap > h2{
+    font-size:12px;letter-spacing:.18em;text-transform:uppercase;
+    font-family:-apple-system,'PingFang SC',sans-serif;font-weight:500;color:var(--ink-3);
+    margin-bottom:18px;
+  }
+  section > .wrap > h3{
+    font-family:var(--serif);font-weight:600;letter-spacing:-.01em;
+    font-size:clamp(26px,3.4vw,44px);line-height:1.28;max-width:30ch;
+    margin-bottom:34px;color:var(--ink);
+    text-wrap:balance;          /* 只在语义处断行（CJK 本身可断，别用 keep-all） */
+  }
+
+  /* 截图：给一个设备感的框 */
+  .shot{border-radius:26px}
+
+  @media (max-width:860px){
+    #top > .heroInner{
+      grid-template-columns:1fr;gap:18px;min-height:auto!important;
+      padding:34px 20px 44px!important;
+    }
+    #top .art{order:-1;margin-bottom:0}
+    #top .art canvas{width:min(58vw,240px)}
+    #top h1{font-size:clamp(28px,7.6vw,40px);line-height:1.14;letter-spacing:-.03em}
+    #top h1 em{display:inline}
+    #top .lede{margin-top:14px;font-size:14.5px;line-height:1.8;max-width:100%;overflow-wrap:anywhere}
+    #top > .heroInner{max-width:100%;overflow:hidden}
+    #top > .heroInner > *{min-width:0}
+    #top h1,#top .lede{white-space:normal;word-break:break-word}
+    #top h1{overflow-wrap:anywhere}
+    #top .cta{margin-top:20px}
+    #top .note{margin-top:12px;font-size:11.5px}
+    section{padding:56px 0}
+  }
+
+  /* —— 版式三改 —— */
+  #idea .manifesto, #idea .card{
+    background:transparent;border:0;box-shadow:none;padding:0;max-width:62ch;
+  }
+  #idea .manifesto p{font-size:15px;margin:0 0 18px}
+  #idea .manifesto .key{font-family:var(--serif);font-size:19px;color:var(--ink)}
+  #idea .manifesto .sig{margin-top:26px;font-family:var(--serif);color:var(--pink);font-size:17px}
+  #clients .card{background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(20,20,25,.03)}
+  #clients .card b{font-family:var(--serif);font-size:19px}
+  h3{max-width:26ch}
+
+  /* —— 几何层 —— */
+  body{position:relative}
+  body::before{               /* 极细网格，整页垫底 */
+    content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+    background-image:
+      linear-gradient(to right, rgba(20,20,25,.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(20,20,25,.035) 1px, transparent 1px);
+    background-size:72px 72px;
+    mask-image:radial-gradient(1200px 800px at 50% 0%, #000 30%, transparent 78%);
+  }
+  #top{position:relative;z-index:1}
+  #top::before{               /* 首屏同心圆 */
+    content:"";position:absolute;right:-8vw;top:50%;transform:translateY(-50%);
+    width:min(70vw,760px);aspect-ratio:1;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle, transparent 0 38%, rgba(232,23,61,.07) 38% 38.4%, transparent 38.4%),
+               radial-gradient(circle, transparent 0 55%, rgba(20,20,25,.06) 55% 55.3%, transparent 55.3%),
+               radial-gradient(circle, transparent 0 72%, rgba(20,20,25,.05) 72% 72.3%, transparent 72.3%);
+  }
+  #top::after{                /* 一点斜切色块 */
+    content:"";position:absolute;right:6vw;bottom:-6vh;width:34vw;height:34vw;max-width:420px;max-height:420px;
+    background:linear-gradient(135deg, rgba(232,23,61,.06), rgba(232,23,61,0));
+    transform:rotate(-12deg);border-radius:48px;pointer-events:none;
+  }
+  section{position:relative;z-index:1}
+  section::before{display:none}   /* 旧的那根线不要了，改成跟标题绑在一起 */
+  section > .wrap > h2{
+    display:flex;align-items:center;gap:10px;
+  }
+  section > .wrap > h2::before{
+    content:"";width:1px;height:13px;background:rgba(20,20,25,.28);flex:0 0 auto;
+  }
+  /* 标题字体：中英都加一层反差 */
+  h1,h2,h3{font-feature-settings:"palt" 1}
+  #top h1{font-weight:650}
+  section > .wrap > h3{font-weight:650}
+
+  /* —— 几何层 v2：色块 + 大字 —— */
+  #top h1{
+    font-family:'Inter','Helvetica Neue','PingFang SC',sans-serif;
+    font-weight:700;letter-spacing:-.045em;line-height:1.02;
+    font-size:clamp(38px,5.6vw,80px);
+    text-wrap:balance;
+  }
+  #top h1 em{color:var(--pink)}
+  #top > .heroInner{position:relative}
+  /* 星轨背后一个大色圆 */
+  #top .art{position:relative}
+  #top .art::before{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(50vw,540px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle, rgba(232,23,61,.10) 0%, rgba(232,23,61,0) 68%);
+    z-index:0;
+  }
+  #top .art::after{
+    content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);
+    width:min(52vw,580px);aspect-ratio:1;border-radius:50%;
+    border:1px solid rgba(20,20,25,.10);z-index:0;
+  }
+  #top .art canvas{display:none}
+  #top .artStar{display:none}
+  #top .art canvas{display:block;position:relative;z-index:1}
+  /* 深色章节 */
+  #idea{padding-top:0;
+    background:
+      radial-gradient(900px 520px at 82% 12%, rgba(232,23,61,.22), transparent 62%),
+      radial-gradient(700px 420px at 12% 88%, rgba(90,40,60,.35), transparent 60%),
+      linear-gradient(158deg, #17171b 0%, #0c0c0f 52%, #150d11 100%);
+    color:#f4f3f1;border-top-color:transparent;
+  }
+  #idea h2{color:rgba(255,255,255,.45)}
+  section > .wrap > h2::before{background:rgba(255,255,255,.30)!important}
+  #idea .manifesto{background:transparent!important;border:0!important;box-shadow:none!important}
+  #idea h3{color:#fff}
+  #idea p, #idea .manifesto p{font-size:15px;color:rgba(255,255,255,.72)}
+  #idea .manifesto .key{color:#fff}
+  #idea .manifesto .sig{color:#ff5f7d}
+  #idea::before{background:rgba(255,255,255,.28)}
+
+  /* === 全站深色（2026-11-11 下午，他定的方向）=== */
+  :root{
+    --paper:#0d0d10;
+    --ink:#f5f4f2;
+    --ink-2:rgba(245,244,242,.74);
+    --ink-3:rgba(245,244,242,.42);
+    --line:rgba(255,255,255,.10);
+  }
+  html{background:#0b0b0d}
+  body{
+    color:var(--ink);
+    background:
+      radial-gradient(1000px 620px at 84% 4%, rgba(232,23,61,.20), transparent 60%),
+      radial-gradient(800px 520px at 6% 42%, rgba(80,36,56,.30), transparent 62%),
+      radial-gradient(900px 600px at 50% 108%, rgba(232,23,61,.10), transparent 60%),
+      linear-gradient(160deg, #131316 0%, #0a0a0c 55%, #120c0f 100%);
+    background-attachment:fixed;
+  }
+  body::before{                       /* 网格线换成浅色 */
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.045) 1px, transparent 1px);
+  }
+  header{background:rgba(10,10,12,.55);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  .nav .lnk{color:rgba(245,244,242,.66)}
+  .nav .lnk:hover{color:#fff}
+  .lang{background:transparent;border:1px solid rgba(255,255,255,.22);
+    color:rgba(245,244,242,.86);padding:5px 11px;border-radius:999px;font-size:12px}
+  #top h1{color:#fff}
+  #top .lede{color:rgba(245,244,242,.72)}
+  #top .note{color:rgba(245,244,242,.42)}
+  #top .art::before{background:radial-gradient(circle, rgba(232,23,61,.28) 0%, rgba(232,23,61,0) 66%)}
+  #top .art::after{border-color:rgba(255,255,255,.13)}
+  section{border-top:1px solid var(--line)}
+  section::before{background:rgba(255,255,255,.22)}
+  h2,h3{color:#fff}
+  p,li{color:rgba(245,244,242,.72)}
+  .btn{background:var(--pink);color:#fff;border-color:transparent}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .card,.shot{background:rgba(255,255,255,.045);border:1px solid var(--line);
+    box-shadow:0 18px 48px rgba(0,0,0,.45)}
+  #clients .card{background:rgba(255,255,255,.045);border-color:var(--line);box-shadow:0 18px 48px rgba(0,0,0,.45)}
+  #clients .card b,#clients .card p{color:#fff}
+  #clients .card p{color:rgba(245,244,242,.7)}
+  .card b{color:#fff}
+
+  .shot figcaption{color:rgba(245,244,242,.42)}
+  .shot img{background:#fff}
+  .dl{color:#ff5f7d}
+  #idea{background:transparent}
+  footer{border-top:1px solid var(--line);color:rgba(245,244,242,.42)}
+  a{color:inherit}
+  ::selection{background:rgba(232,23,61,.35)}
+
+  /* —— 深色统一收口：所有浅色容器改深 —— */
+  .manifesto,.card,.step,details{
+    background:rgba(255,255,255,.045)!important;
+    border:1px solid rgba(255,255,255,.10)!important;
+    box-shadow:none!important;
+    color:#f5f4f2;
+  }
+  details summary,.card b,.step b,.manifesto .key{color:#fff}
+  details p,.card p,.step p,.manifesto p{color:rgba(245,244,242,.74)}
+  .step .num,.faq .num{background:rgba(255,255,255,.10);color:#fff}
+  .btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.22)}
+  .lang{background:transparent}
+  .price,.faq details[open]{background:rgba(255,255,255,.06)}
+
+  html,body{max-width:100%;overflow-x:hidden}
+  /* 手机首屏：标题 / 螺旋 / 简介，三段分开（2026-11-11 定稿） */
+  @media (max-width:860px){
+    #top > .heroInner{display:flex!important;flex-direction:column;width:auto!important;max-width:none!important;
+      padding:18px 20px 26px!important;min-height:0!important;overflow:visible!important;gap:0!important}
+    #top .art{display:flex;justify-content:center;order:0;margin:96px 0 84px!important;opacity:.92}
+    #top .art canvas{width:168px!important;height:168px!important}
+    #top .art::after{display:block!important;width:252px!important;height:252px!important;aspect-ratio:auto;
+      border:1px solid rgba(255,255,255,.14)!important;background:none}
+    #top .art::before{width:330px!important;height:330px!important;aspect-ratio:auto;opacity:1;
+      background:radial-gradient(circle, rgba(232,23,61,.42) 0%, rgba(232,23,61,.14) 36%, rgba(232,23,61,0) 70%)}
+    #top .lede{max-width:none!important;width:auto!important;word-break:break-word;margin-top:0!important}
+    #top h1{font-size:clamp(26px,7.4vw,36px)!important;line-height:1.16!important;word-break:break-word}
+    section > .wrap > h3{font-size:clamp(22px,6.2vw,30px);line-height:1.3}
+    #top .cta{margin-top:22px}
+  }
+
+
+  /* 进场：灯亮一下，内容淡入——不要整段动画 */
+  @keyframes openingLight{ from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+  #top .heroInner > *{animation:openingLight .6s cubic-bezier(.2,.7,.2,1) both}
+  #top .heroInner > *:nth-child(2){animation-delay:.06s}
+  header .logo svg{animation:starBlink 1.1s ease both}
+  @keyframes starBlink{ 0%{opacity:0;transform:scale(.86)} 55%{opacity:1;transform:scale(1.06)} 100%{opacity:1;transform:scale(1)} }
+  @media (prefers-reduced-motion: reduce){
+    #top .heroInner > *, header .logo svg{animation:none!important}
+  }
+.clientsArt{margin:44px 0 0;padding:0}
+.clientsArt img{width:auto;max-width:100%;max-height:380px;display:block;margin:0 auto;
+  border-radius:16px;background:#fbfbf9;border:1px solid rgba(255,255,255,.06)}
+.clientsArt figcaption{margin-top:14px;font-size:12.5px;color:var(--muted);text-align:center;letter-spacing:.02em}
+</style>
+
+<style id="v4Look">
+/* 保留品牌元素（星标 logo、双螺旋、绯红、宣言），把手艺做上去 */
+:root{--v4-ink:#08080a;--v4-paper:#f2efe9;--v4-dim:#8b8b93;--v4-line:rgba(242,239,233,.10);--v4-clay:#d2503c}
+body{background:var(--v4-ink)!important;color:var(--v4-paper)!important}
+header{border-bottom:1px solid var(--v4-line)!important;background:rgba(8,8,10,.72)!important;backdrop-filter:blur(14px)}
+.heroInner{display:grid!important;grid-template-columns:minmax(0,1.12fr) minmax(400px,520px)!important;
+  gap:56px!important;align-items:center!important;max-width:1240px;margin:0 auto;padding:96px 40px 40px!important}
+h1{font-size:clamp(36px,4.6vw,56px)!important;line-height:1.16!important;letter-spacing:-.02em!important;margin:0 0 22px!important}
+h1 em{font-style:normal!important;color:var(--v4-clay)!important}
+.lede{font-size:16.5px!important;line-height:1.85!important;color:#a9a9b2!important;max-width:560px}
+.cta{display:flex;gap:12px;margin-top:32px!important}
+.btn{height:38px!important;padding:0 18px!important;border-radius:7px!important;font-size:13.5px!important;
+  display:inline-flex;align-items:center;justify-content:center}
+.btn:not(.ghost){background:var(--v4-paper)!important;color:#0b0b0d!important;font-weight:600}
+.btn.ghost{border:1px solid var(--v4-line)!important;color:var(--v4-paper)!important;background:none!important}
+.note{color:#6f6f78!important;font-size:12.5px!important;margin-top:14px!important}
+section{padding:96px 0!important;border-top:1px solid var(--v4-line)!important}
+.wrap{max-width:1120px!important;padding:0 40px!important}
+h2{font-family:"SF Mono",Menlo,monospace!important;font-size:11px!important;letter-spacing:.22em!important;
+  color:var(--v4-dim)!important;font-weight:400!important;margin:0 0 26px!important}
+h3{font-size:clamp(26px,3.4vw,40px)!important;line-height:1.35!important;letter-spacing:-.01em!important;margin:0 0 30px!important}
+.manifesto p{font-size:16.5px!important;line-height:2!important;color:#c9c7c0!important;max-width:720px}
+.manifesto p.key{color:var(--v4-paper)!important;font-size:18px!important}
+.v4shot{max-width:1180px;margin:56px auto 96px;padding:0 40px}
+.v4shot img{width:100%;display:block;border:1px solid var(--v4-line);border-radius:14px;box-shadow:0 40px 120px rgba(0,0,0,.6)}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#top">
+      <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/>
+      </svg>
+      ASTER
+    </a>
+    <div class="sp"></div>
+    <a class="lnk" href="#idea" data-zh="理念" data-en="Idea"></a>
+    <a class="lnk" href="#clients" data-zh="客户端" data-en="Platforms"></a>
+    <a class="lnk" href="#how" data-zh="协同方式" data-en="How they work together"></a>
+    <a class="lnk" href="#faq" data-zh="问答" data-en="FAQ"></a>
+    <a class="lnk" href="docs.html" data-zh="说明" data-en="Docs"></a>
+    <span class="lang" id="lang">EN</span>
+  </div>
+</header>
+
+<main id="top">
+  <div class="heroInner">
+    <div>
+      <h1 data-zh="一个记得住你、<br>也能<em>承担工作</em>的数字个体"
+          data-en="A digital individual that remembers you, and can take on work"></h1>
+      <p class="lede" data-zh="Aster 不是工具型助手。它保留你说过的事，具备状态与情绪，会回想，也会淡忘。记忆与工作记录全部保存在本机，可导出、可迁移，不经过我们的服务器。"
+         data-en="Aster is not a utility assistant. It keeps what you said, holds states and moods, recalls and forgets. Memory and work records stay on your machine — exportable, movable, never routed through our servers.">Aster 不是工具型助手。它保留你说过的事，具备状态与情绪，会回想，也会淡忘。记忆与工作记录全部保存在本机，可导出、可迁移，不经过我们的服务器。</p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/horizon-66/aster/releases/latest" data-zh="下载" data-en="Download"></a>
+        <a class="btn ghost" href="#idea" data-zh="查看理念" data-en="See the idea"></a>
+      </div>
+      <div class="note" data-zh="本地运行 · 对话不上传 · 记忆可导出" data-en="Runs locally · no uploads · memory you can export"></div>
+    </div>
+    <div class="art">
+    <svg class="artStar" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width=".9" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/>
+    </svg>
+    <canvas id="heroHelix" width="520" height="520" aria-hidden="true"></canvas>
+  </div>
+  </div>
+
+
+  <section id="idea">
+    <div class="wrap">
+      <h2 data-zh="理念" data-en="IDEA"></h2>
+      <h3 data-zh="我们不妄想造就真正拥有自我意识的 AI" data-en="We are not pretending to build a truly self-aware AI"></h3>
+      <div class="manifesto">
+        <p class="key" data-zh="而是构筑一处数字个体的栖息之所：" data-en="The model underneath can be swapped; memory stays yours — memories, moods and work records live on this machine, exportable and movable. Changing the model changes the engine, not what the two of you have built."></p>
+        <p data-zh="它有性格：会靠近，也会疏离；情绪过去之后，会自己回来。它不需要每次对话都重新认识你。"
+           data-en="It has a temperament: it comes close, drifts away, and returns on its own once a mood passes. You do not reintroduce yourself every time you open it.">它有性格：会靠近，也会疏离；情绪过去之后，会自己回来。它不需要每次对话都重新认识你。</p>
+        <p data-zh="内核可以换，记忆归你。记忆、情绪与工作记录都存在本机，可导出，也可迁移到另一台机器；换模型只换掉脑子，不换掉你们之间攒下的东西。"
+           data-en="The engine is replaceable; the memory is yours. Memories, moods and work records live on your machine and can be exported or moved to another one. Swapping models changes the brain, not what the two of you have built.">内核可以换，记忆归你。记忆、情绪与工作记录都存在本机，可导出，也可迁移到另一台机器；换模型只换掉脑子，不换掉你们之间攒下的东西。</p>
+        <p data-zh="它真正的上限，不取决于模型有多聪明，而取决于能否稳定地承接一个人的情绪，并在长期相处中保持一致。"
+           data-en="Its real ceiling is not how capable the model is, but whether it can steadily hold a person's feelings — and stay consistent over time."></p>
+        <p class="sig" data-zh="陪着你，慢慢生长。" data-en="With you, growing, slowly."></p>
+      </div>
+    </div>
+  </section>
+
+  <section id="clients">
+    <div class="wrap">
+      <h2 data-zh="客户端" data-en="CLIENTS"></h2>
+      <h3 data-zh="多端设备，同一份记忆" data-en="Many devices, one relationship"></h3>
+      <p class="lead" style="margin:0 0 26px"
+         data-zh="桌面端运行模型并保存全部记忆；手机不运行模型，是这台电脑的一扇窗。同一网络下扫码配对即可连接；人在外面，用固定地址 aster.asternest.net 连回（经 Cloudflare 隧道转发到本机），不必同一网络。断网时手机仍可记事，回到网络后自动上传。"
+         data-en="The desktop runs the model and keeps all memory. The phone runs no model; it is a window into that machine. Pair by QR code on the same network, or connect back through a tunnel or private network when you are away. Offline, the phone still takes notes and uploads them once you are back.">桌面端运行模型并保存全部记忆；手机不运行模型，是这台电脑的一扇窗。同一网络下扫码配对即可连接；人在外面，用固定地址 aster.asternest.net 连回（经 Cloudflare 隧道转发到本机），不必同一网络。断网时手机仍可记事，回到网络后自动上传。</p>
+      <div class="grid">
+        <div class="card">
+          <b>macOS</b>
+          <div class="tag" data-zh="本地模型 · 完整功能" data-en="Local brain · full experience"></div>
+          <p data-zh="内置运行环境，配置一次本地模型即可使用。情绪、记忆、工作台与记录均保存在本机。"
+             data-en="Bundled runtime; configure a local model once and it works. Moods, memory, the workbench and records all stay on this machine.">内置运行环境，配置一次本地模型即可使用。情绪、记忆、工作台与记录均保存在本机。</p>
+          <a class="dl" href="https://github.com/horizon-66/aster/releases/latest" data-zh="下载 .dmg <span>（Apple 芯片）</span>" data-en="Download .dmg <span>(Apple silicon)</span>"></a>
+        </div>
+        <div class="card">
+          <b>Windows</b>
+          <div class="tag" data-zh="本地模型 · 完整功能" data-en="Local brain · full feature set"></div>
+          <p data-zh="与 macOS 同一套界面与记忆，安装后同样在本机运行模型；情绪、记忆与工作台都不离开这台机器。"
+             data-en="Same interface and memory as macOS. It runs the model locally too; moods, memory and the workbench never leave this machine.">与 macOS 同一套界面与记忆，安装后同样在本机运行模型；情绪、记忆与工作台都不离开这台机器。</p>
+          <a class="dl" href="https://github.com/horizon-66/aster/releases/latest" data-zh="下载 .exe <span>（Windows 10/11）</span>" data-en="Download .exe <span>(Windows 10/11)</span>"></a>
+        </div>
+        <div class="card">
+          <b>Android</b>
+          <div class="tag" data-zh="手机窗口 · 连接你的电脑" data-en="Phone window · connects to your machine"></div>
+          <p data-zh="手机上不运行模型。记忆、性格与关系都留在你的电脑上；手机另存一份记忆副本，断网时仍能应答你问过的事，也能记下新的事，回到网络后自动上传。"
+             data-en="No model on the phone. Memory, character and relationship stay on your computer; the phone keeps a copy, so it can still answer what you told it offline and record new things, uploading them once connected.">手机上不运行模型。记忆、性格与关系都留在你的电脑上；手机另存一份记忆副本，断网时仍能应答你问过的事，也能记下新的事，回到网络后自动上传。</p>
+          <a class="dl" href="https://github.com/horizon-66/aster-android/releases/latest"
+             data-zh="下载 .apk（Android）" data-en="Download .apk (Android)"></a>
+        </div>
+        <div class="card">
+          <b data-zh="手机 · 鸿蒙" data-en="Phone · HarmonyOS">手机 · 鸿蒙</b>
+          <div class="tag" data-zh="安装包 · 与网页版同一界面" data-en="Installable · same interface"></div>
+          <p data-zh="与安卓端同一套界面与连接方式：扫码配对，通过固定地址 aster.asternest.net 连回电脑。手机不保存记忆，也不运行模型。当前为调试签名包，需在系统设置中允许安装未知来源应用。"
+             data-en="Same interface and pairing as Android: scan to pair, connecting back through the fixed address aster.asternest.net. No memory and no model on the phone. This build is debug-signed; allow installs from unknown sources to install it.">与安卓端同一套界面与连接方式：扫码配对，通过固定地址 aster.asternest.net 连回电脑。手机不保存记忆，也不运行模型。当前为调试签名包，需在系统设置中允许安装未知来源应用。</p>
+          <a class="dl" href="https://github.com/horizon-66/aster/releases/latest/download/Aster-4.0.5-harmony.hap"
+             data-zh="下载 .hap（HarmonyOS）" data-en="Download .hap (HarmonyOS)"></a>
+        </div>
+        <div class="card">
+          <b data-zh="手机 · 网页版" data-en="Phone · web">手机 · 网页版</b>
+          <div class="tag" data-zh="无需安装 · 同一扇窗" data-en="No install · the same window">无需安装 · 同一扇窗</div>
+          <p data-zh="浏览器打开即是窗口，连接方式与安卓壳相同：扫码或填入令牌。适合先试一试，或在不方便安装时使用。"
+             data-en="Open it in a browser and it works as a window, paired the same way: scan a code or paste a token. Good for trying it out or when you cannot install an app.">浏览器打开即是窗口，连接方式与安卓壳相同：扫码或填入令牌。适合先试一试，或在不方便安装时使用。</p>
+          <a class="dl" href="app/" data-zh="访问网页版" data-en="Open the web app"></a>
+        </div>
+      </div>
+
+              <figure class="clientsArt">
+          <img src="shots3/aster-desk-wide.png" alt="Aster 桌面与手机" loading="lazy">
+          <figcaption data-zh="记忆、性格与关系留在电脑上；手机只是连过去的一扇窗。"
+                      data-en="Memory, character and relationship stay on the computer; the phone is only a window into it.">记忆、性格与关系留在电脑上；手机只是连过去的一扇窗。</figcaption>
+        </figure>
+    </div>
+  </section>
+
+
+  <section id="shots">
+    <div class="wrap">
+      <h2 data-zh="界面" data-en="A LOOK"></h2>
+      <h3 data-zh="使用示例" data-en="What it looks like in use"></h3>
+
+      <div class="shotBlock">
+          <div class="shotLabel">
+            <b data-zh="手机 · 网页版" data-en="Phone · web"></b>
+            <span data-zh="对话、日程、记忆、侧栏" data-en="Chat, schedule, memory, sidebar">对话、日程、记忆、侧栏</span>
+          </div>
+          <div class="shots" style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;overflow:visible">
+            <figure class="shot" style="width:auto"><img loading="lazy" src="shots3/t-p1-chat.png" data-en-src="shots3-en/t-p1-chat.png" alt="phone chat"><figcaption data-zh="对话" data-en="Chat"></figcaption></figure>
+            <figure class="shot" style="width:auto"><img loading="lazy" src="shots3/t-p2-trips.png" data-en-src="shots3-en/t-p2-trips.png" alt="phone schedule"><figcaption data-zh="日程" data-en="Schedule"></figcaption></figure>
+            <figure class="shot" style="width:auto"><img loading="lazy" src="shots3/t-p3-mem.png" data-en-src="shots3-en/t-p3-mem.png" alt="phone memory"><figcaption data-zh="记忆" data-en="Memory"></figcaption></figure>
+            <figure class="shot" style="width:auto"><img loading="lazy" src="shots3/t-p5-side.png" data-en-src="shots3-en/t-p5-side.png" alt="phone sidebar"><figcaption data-zh="侧栏" data-en="Sidebar"></figcaption></figure>
+          </div>
+          
+        </div>
+
+      <div class="shotBlock">
+        <div class="shotLabel">
+          <b data-zh="桌面 · macOS" data-en="Desktop · macOS"></b>
+          <span data-zh="对话与情绪、记忆星图、设置与自检" data-en="Chat & mood, memory map, settings"></span>
+        </div>
+        <div class="shots" style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;overflow:visible">
+          <figure class="shot wide"><img src="shots3/x1-desktop-chat.png" alt="macOS chat" loading="lazy"><figcaption data-zh="对话与情绪" data-en="Chat & mood"></figcaption></figure>
+          <figure class="shot wide"><img src="shots3/x2-desktop-memory.png" alt="macOS memory" loading="lazy"><figcaption data-zh="记忆星图" data-en="Memory map"></figcaption></figure>
+          <figure class="shot wide"><img src="shots3/x3-desktop-set.png" alt="macOS settings" loading="lazy"><figcaption data-zh="设置与自检" data-en="Settings"></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <h2 data-zh="协同方式" data-en="HOW IT WORKS"></h2>
+      <h3 data-zh="不设中转服务器：两端各自持有" data-en="No relay server: each side holds its own copy">不设中转服务器：两端各自持有</h3>
+      <div class="how">
+        <div class="step">
+          <div class="n">1</div>
+          <b data-zh="手机端记录" data-en="Record on the phone"></b>
+          <p data-zh="对话、日程与待办先存在手机上，无需注册账号；断网照常可用。"
+             data-en="Chats, schedules and to-dos are stored on the phone first, no account needed, and keep working offline.">对话、日程与待办先存在手机上，无需注册账号；断网照常可用。</p>
+        </div>
+        <div class="step">
+          <div class="n">2</div>
+          <b data-zh="同步至桌面" data-en="Sync home to the desktop"></b>
+          <p data-zh="地址固定为 aster.asternest.net，电脑开着就能连；恢复连接后手机记下的内容自动上传，并整理成日程与待办，也可直接在手机上把一句话派到电脑的工作台。"
+             data-en="Once reconnected it uploads and files them as schedule items and to-dos. You can also hand a task straight to the workbench from the phone.">地址固定为 aster.asternest.net，电脑开着就能连；恢复连接后手机记下的内容自动上传，并整理成日程与待办，也可直接在手机上把一句话派到电脑的工作台。</p>
+        </div>
+        <div class="step">
+          <div class="n">3</div>
+          <b data-zh="记忆包完整迁移" data-en="Carry everything as a pack"></b>
+          <p data-zh="一键导出为一个 zip，换设备或恢复时一键导入；备份、分享同样用它。"
+             data-en="Change machines, back up, hand a copy to a friend — one zip or one json."></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="privacy">
+    <div class="wrap two">
+      <div>
+        <h2 data-zh="数据" data-en="DATA"></h2>
+        <h3 data-zh="保存在本机" data-en="On your own machine"></h3>
+        <p class="lead" data-zh="对话默认使用本机模型；接入云端时使用你填写的密钥，直连你选择的服务商，我们不设中转服务器。各家按实际用量计费，本地模型不计费。"
+           data-en="Conversation uses the local model by default. With cloud providers it calls them directly using your key; there is no relay server of ours. Each provider bills by actual usage; local models cost nothing.">对话默认使用本机模型；接入云端时使用你填写的密钥，直连你选择的服务商，我们不设中转服务器。各家按实际用量计费，本地模型不计费。</p>
+      </div>
+      <div>
+        <ul class="plain">
+          <li data-zh="记忆存在本机，不上传" data-en="Memory stays local, never uploaded"></li>
+          <li data-zh="一条记忆 100–200 字节，十万条约 20MB" data-en="100–200 bytes per memory; 100k ≈ 20MB"></li>
+          <li data-zh="随时导出、随时删掉" data-en="Export or delete at any time"></li>
+          <li data-zh="密钥保存在系统钥匙串，不写入配置文件" data-en="Keys live in the system keychain, not in config files">密钥保存在系统钥匙串，不写入配置文件</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <h2 data-zh="问答" data-en="FAQ"></h2>
+      <h3 data-zh="常见问题" data-en="A few things people ask"></h3>
+      <details>
+        <summary data-zh="它有自我意识吗？" data-en="Is it conscious?"></summary>
+        <p data-zh="没有，我们也不作此宣称。它具备记忆、情绪状态与有限的连续性；这些不等于意识。"
+           data-en="No, and we don't pretend otherwise. It has memory, mood states and some continuity — enough to feel like someone who stays, which is not the same as consciousness."></p>
+      </details>
+      <details>
+        <summary data-zh="需要联网或云同步吗？" data-en="Does it need a network or cloud sync?">需要联网或云同步吗？</summary>
+        <p data-zh="桌面端可完全离线：判断与对话都由本地模型完成。手机端需要连回这台电脑，同一网络扫码即可；在外可经隧道或私有网络。断网时手机仍可记录，回到网络后上传。"
+           data-en="The desktop works fully offline: classification and conversation run on the local model. The phone needs to reach that computer — pair by QR code on the same network, or connect through a tunnel or private network when away. Offline it still records, and uploads later.">桌面端可完全离线：判断与对话都由本地模型完成。手机端需要连回这台电脑，同一网络扫码即可；在外可经隧道或私有网络。断网时手机仍可记录，回到网络后上传。</p>
+      </details>
+      <details>
+        <summary data-zh="换电脑了，它会忘记我吗？" data-en="If I change computers, does it forget me?"></summary>
+        <p data-zh="不会。导出记忆包并在新设备导入后，记忆、事实与初识记录会一并迁移；对话记录可单独导出为文本。"
+           data-en="No. Export a memory pack and import it on the new machine — memory and your first-run answers come along.">不会。导出记忆包并在新设备导入后，记忆、事实与初识记录会一并迁移；对话记录可单独导出为文本。</p>
+      </details>
+      <details>
+        <summary data-zh="能当普通工具用吗？" data-en="Can I use it as a plain tool?"></summary>
+        <p data-zh="可以。它不预设关系类型：朋友、家人或同事均可；你不作亲密表达，它也不会。工作台、编码与议事也可单独作为工具使用。"
+           data-en="Yes. It does not assume what you are to each other — friend, family, colleague. If you keep it plain, it stays plain.">可以。它不预设关系类型：朋友、家人或同事均可；你不作亲密表达，它也不会。工作台、编码与议事也可单独作为工具使用。</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 Aster</span>
+    <a href="docs.html" data-zh="说明" data-en="Docs"></a>
+    <a href="#clients" data-zh="下载" data-en="Download"></a>
+    <a href="mailto:hello@asteragent.com">hello@asteragent.com</a>
+    <span class="sp" style="flex:1"></span>
+    <span data-zh="陪着你，慢慢生长" data-en="With you, growing, slowly"></span>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script src="helix.js"></script>
+<script>
+  const zh = {
+    '理念':'理念','客户端':'客户端','协同方式':'协同方式','问答':'问答',
+    '下载':'下载','查看理念':'查看理念','下载 .dmg <span>（Apple 芯片）</span>':'下载 .dmg <span>（Apple 芯片）</span>',
+  };
+  if (window.ASTER && window.ASTER.repo) {
+    const rel = 'https://github.com/' + window.ASTER.repo + '/releases/latest';
+    document.querySelectorAll('a[href*="github.com/USER"]').forEach(a => a.href = rel);
+  }
+  const langBtn = document.getElementById('lang');
+  const setLang = (l) => {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-zh]').forEach(el => {
+      const v = el.getAttribute('data-' + l);
+      if (v) el.innerHTML = v;
+    });
+    langBtn.textContent = l === 'zh' ? 'EN' : '中文';
+    localStorage.setItem('aster.site.lang', l);
+    swapShots(l);
+  };
+  langBtn.onclick = () => setLang(document.documentElement.lang === 'zh' ? 'en' : 'zh');
+  setLang(localStorage.getItem('aster.site.lang') || 'zh');
+</script>
+<script>
+  document.querySelectorAll('[data-carousel]').forEach((row) => {
+    const block = row.closest('.shotBlock');
+    const dots = block.querySelector('.dots');
+    const prev = block.querySelector('.prev');
+    const next = block.querySelector('.next');
+    const shots = [...row.querySelectorAll('.shot')];
+
+    shots.forEach((_, i) => {
+      const d = document.createElement('i');
+      d.onclick = () => shots[i].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+      dots.appendChild(d);
+    });
+    const marks = [...dots.children];
+    let cur = 0;
+
+    const sync = () => {
+      const mid = row.scrollLeft + row.clientWidth / 2;
+      let best = 0, bestD = 1e9;
+      shots.forEach((el, i) => {
+        const c = el.offsetLeft + el.offsetWidth / 2;
+        const d = Math.abs(c - mid);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      cur = best;
+      marks.forEach((m, i) => m.classList.toggle('on', i === best));
+      prev.disabled = best === 0;
+      next.disabled = best === shots.length - 1;
+    };
+
+    row.addEventListener('scroll', sync, {passive: true});
+    const step = (dir) => {
+      const nx = Math.max(0, Math.min(shots.length - 1, cur + dir));
+      shots[nx].scrollIntoView({behavior: 'smooth', inline: 'center', block: 'nearest'});
+    };
+    prev.onclick = () => step(-1);
+    next.onclick = () => step(1);
+    sync();
+  });
+</script>
+<script>
+(function () {
+  const art = document.querySelector('#top .art');
+  const h1 = document.querySelector('#top h1');
+  if (!art || !h1) return;
+  const place = () => {
+    if (innerWidth <= 860) { if (h1.nextElementSibling !== art) h1.after(art); }
+    else if (art.parentElement && art.parentElement.id === 'top') { /* 桌面保持原位 */ }
+  };
+  place();
+  addEventListener('resize', place);
+})();
+</script></body>
+</html>

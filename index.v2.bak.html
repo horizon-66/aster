@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Aster · 一个记得住你的数字个体</title>
+<meta name="description" content="Aster 是一个记得住你、也能承担工作的数字个体。记忆、情绪与工作记录全部保存在你自己的电脑上。">
+<style>
+:root{
+  --paper:#0B0B0E; --paper2:#121216; --ink:#F4F2EC; --ink2:rgba(244,242,236,.66); --dim:rgba(244,242,236,.40);
+  --hair:rgba(255,255,255,.10); --pink:#E4576E; --pink2:#FF7C90;
+  --card:rgba(255,255,255,.045); --cardLine:rgba(255,255,255,.075);
+  --max:1120px;
+  --serif:"Songti SC","STSong","Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Source Han Sans SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;
+  --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);overflow-x:hidden;
+  background:
+    radial-gradient(1100px 600px at 78% -8%, rgba(228,87,110,.13), transparent 62%),
+    radial-gradient(900px 520px at 8% 32%, rgba(120,140,255,.07), transparent 60%),
+    linear-gradient(180deg,#0B0B0E 0%,#0E0E12 48%,#0B0B0E 100%);
+  font:16.5px/1.82 var(--sans);
+  font-feature-settings:"palt" 1;
+  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  text-rendering:optimizeLegibility}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:2;opacity:.22;
+  background-image:radial-gradient(rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:3px 3px;opacity:.5}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 30px;position:relative;z-index:3}
+
+/* 顶栏 */
+header{position:fixed;left:0;right:0;top:0;z-index:40;transition:background .35s,border-color .35s,backdrop-filter .35s;
+  border-bottom:1px solid transparent}
+header.solid{background:rgba(11,11,14,.72);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom-color:var(--hair)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:.01em;font-size:16px}
+.brand svg{width:17px;height:17px;fill:var(--pink)}
+.nav nav a{color:var(--ink2);text-decoration:none;font-size:13.5px;margin-left:26px;transition:color .2s}
+.nav nav a:hover{color:var(--ink)}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 90px;min-height:92vh;display:flex;align-items:center;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-family:var(--sans);font-size:11.5px;letter-spacing:.2em;color:var(--dim);
+  text-transform:uppercase;margin-bottom:22px}
+.eyebrow i{width:22px;height:1px;background:var(--pink);display:block}
+h1{font-family:var(--serif);font-size:clamp(38px,5.2vw,64px);line-height:1.2;margin:0 0 26px;
+  letter-spacing:.01em;font-weight:600;text-wrap:balance}
+h1 .hl{color:var(--pink);position:relative}
+h1 .hl::after{content:"";position:absolute;left:0;right:0;bottom:.08em;height:.06em;background:rgba(194,36,60,.28)}
+.hero p.lead{font-size:clamp(15px,1.45vw,17.5px);color:var(--ink2);max-width:42ch;margin:0 0 38px;
+  line-height:1.85;letter-spacing:.01em}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;height:48px;padding:0 26px;border-radius:999px;
+  text-decoration:none;font-size:14px;letter-spacing:.04em;transition:transform .2s cubic-bezier(.22,.7,.3,1),box-shadow .25s,background .25s}
+.btn.ink{background:var(--ink);color:#0B0B0E}
+.btn.ink:hover{transform:translateY(-2px);box-shadow:0 16px 38px rgba(255,255,255,.16)}
+.btn.ghost{border:1px solid rgba(255,255,255,.16);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn.ghost:hover{transform:translateY(-2px);background:rgba(255,255,255,.08);box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.meta{margin-top:22px;font-size:12px;color:var(--dim);letter-spacing:.08em}
+
+/* 吉祥物舞台 */
+.stage{position:relative;height:min(60vh,540px);display:grid;place-items:center;overflow:hidden;background:transparent;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.55)) drop-shadow(0 0 60px rgba(228,87,110,.18));
+  user-select:none;-webkit-user-select:none;cursor:default}
+.halo{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 45%, rgba(194,36,60,.16), rgba(194,36,60,0) 62%);
+  filter:blur(6px);animation:breathe 7s ease-in-out infinite}
+.ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(16,16,20,.07)}
+.ring.b{width:92%;border-color:rgba(16,16,20,.045)}
+.mascot{position:relative;z-index:1;width:min(88%,470px);aspect-ratio:1;margin-bottom:-30px;
+  background:url(assets/mascot-fade.png) center/contain no-repeat;user-select:none;pointer-events:none;
+
+  animation:float 6.5s ease-in-out infinite;will-change:transform;
+  filter:drop-shadow(0 26px 44px rgba(40,30,20,.20))}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+.badge{position:absolute;padding:7px 13px;border-radius:999px;font-family:var(--sans);letter-spacing:.02em;background:rgba(255,255,255,.86);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 8px 22px rgba(40,32,22,.10);
+  font-size:12px;color:var(--ink2);white-space:nowrap;backdrop-filter:blur(8px)}
+.badge.one{left:-2%;top:7%;z-index:3}
+.badge.two{right:-3%;top:46%;z-index:3}
+.badge.three{left:1%;bottom:14%;z-index:3}
+
+/* 入场 */
+.rise{opacity:1;transform:none}
+body.js .rise{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,.7,.3,1),transform .9s cubic-bezier(.22,.7,.3,1)}
+body.js .rise.in{opacity:1;transform:none}
+
+section{padding:110px 0;position:relative}
+h2{font-family:var(--serif);font-size:clamp(25px,3vw,36px);margin:0 0 16px;font-weight:600;
+  letter-spacing:.02em;text-wrap:balance}
+.lead{color:var(--ink2);max-width:52ch;margin:0 0 46px;font-size:clamp(14.5px,1.35vw,16.5px);
+  line-height:1.88;letter-spacing:.01em}
+
+/* 三卡 */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--cardLine);border-radius:22px;padding:30px 26px;
+  box-shadow:0 18px 50px rgba(0,0,0,.35);backdrop-filter:blur(8px);
+  transition:transform .85s cubic-bezier(.19,1,.22,1),opacity .55s ease,box-shadow .3s;
+  transform-origin:left center;will-change:transform}
+body.js .card{opacity:0;transform:perspective(1400px) rotateY(-76deg) translateZ(-50px)}
+body.js .card.open{opacity:1;transform:perspective(1400px) rotateY(0) translateZ(0)}
+.card:hover{box-shadow:0 28px 64px rgba(0,0,0,.5);border-color:rgba(255,255,255,.14)}
+.card.tilting,.dl a.tilting{transition:transform .12s ease-out,box-shadow .25s}
+.dark .card{transform-origin:left center}
+.card .num{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--dim);margin-bottom:18px}
+.card h3{font-family:var(--serif);font-size:17.5px;margin:0 0 12px;font-weight:600;letter-spacing:.01em}
+.card p{color:var(--ink2);font-size:14px;margin:0;line-height:1.8}
+
+/* 深色段 */
+.dark{background:linear-gradient(165deg,#F6F3EC 0%,#EDE8DD 100%);color:#121216;
+  border-radius:36px;margin:0 auto;max-width:calc(var(--max) + 60px)}
+.dark h2{color:#121216}
+.dark .lead{color:rgba(18,18,22,.62)}
+.dark .card{background:rgba(255,255,255,.5);border-color:rgba(18,18,22,.06);box-shadow:none}
+.dark .card h3{color:#121216}
+.dark .card p{color:rgba(18,18,22,.6)}
+.dark .card .num{color:rgba(18,18,22,.38)}
+.dark .wrap{padding:0 56px}
+
+/* 滚动叙事 */
+.story{position:relative;height:420vh;background:linear-gradient(180deg,transparent 0%,rgba(255,255,255,.02) 40%,transparent 100%)}
+.story-stage{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:1.05fr .95fr;
+  align-items:center;gap:40px;overflow:hidden}
+.story-left{position:relative;max-width:var(--max);margin:0 auto;padding:0 30px;width:100%}
+.scene{position:absolute;left:30px;right:30px;top:50%;transform:translateY(-50%);opacity:0;pointer-events:none;
+  transition:opacity .6s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.scene.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.scene .no{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);margin-bottom:18px}
+.scene h3{font-family:var(--serif);font-size:clamp(26px,3.2vw,44px);line-height:1.3;margin:0 0 18px;font-weight:600}
+.scene p{color:var(--ink2);font-size:clamp(14.5px,1.5vw,17px);line-height:1.85;max-width:34ch;margin:0}
+.scene .quote{margin-top:22px;padding:14px 18px;border-left:2px solid var(--pink);
+  background:rgba(255,255,255,.04);border-radius:0 12px 12px 0;font-size:14.5px;color:var(--ink)}
+.story-right{position:relative;height:100vh;display:grid;place-items:center;overflow:hidden}
+.story-right .ph{position:absolute;width:300px;height:533px;box-sizing:content-box;border-radius:42px;
+  overflow:hidden;background:#0E0E12;
+  border:10px solid #23232A;
+  box-shadow:0 50px 110px -26px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.07),
+             inset 0 0 0 1px rgba(255,255,255,.06), 0 0 100px rgba(228,87,110,.10);
+  padding:0;opacity:0;transform:translateY(40px) rotateY(-18deg) scale(.96);
+  transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .8s cubic-bezier(.22,.7,.3,1)}
+.story-right .ph.on{opacity:1;transform:none}
+.story-right .ph img{width:100%;height:100%;object-fit:fill;display:block;border-radius:32px}
+.story-right .ph::after{content:"";position:absolute;left:50%;top:9px;transform:translateX(-50%);
+  width:74px;height:20px;border-radius:12px;background:#0B0B0E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.story-dots{position:absolute;left:50%;bottom:5vh;transform:translateX(-50%);display:flex;gap:6px}
+.story-dots i{width:34px;height:2px;background:rgba(16,16,20,.14);border-radius:2px;overflow:hidden}
+.story-dots i.on{background:var(--pink)}
+@media (max-width:880px){
+  .story{height:360vh}
+  .story-stage{grid-template-columns:1fr;align-content:center;gap:10px}
+  .story-left{padding:0 24px}
+  .scene{left:24px;right:24px}
+  .story-right{height:46vh}
+  .story-right .ph{width:212px;height:377px;border-width:8px;border-radius:34px}
+  .story-dots{bottom:3vh}
+}
+
+/* 展示 */
+.show{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.screens{position:relative;height:560px;display:grid;place-items:center;overflow:hidden}
+.screens .ph{position:absolute;width:300px;height:533px;box-sizing:content-box;border-radius:34px;overflow:hidden;
+  border:7px solid #15151A;background:#15151A;box-shadow:0 40px 90px -20px rgba(30,24,16,.36), 0 10px 24px rgba(30,24,16,.10);
+  opacity:0;transform:translateY(22px) scale(.97);transition:opacity .7s cubic-bezier(.22,.7,.3,1),transform .7s cubic-bezier(.22,.7,.3,1)}
+.screens .ph.on{opacity:1;transform:none}
+.screens .ph.on img{animation:pageIn .8s cubic-bezier(.19,1,.22,1) both}
+@keyframes pageIn{from{transform:perspective(1200px) rotateY(-62deg);filter:brightness(.86)}
+  to{transform:perspective(1200px) rotateY(0);filter:none}}
+.screens .ph img{width:100%;height:100%;object-fit:fill;display:block;border-radius:31px}
+.screens .ph::after{content:"";position:absolute;left:50%;top:8px;transform:translateX(-50%);
+  width:70px;height:19px;border-radius:11px;background:#0B0B0E}
+.dots{display:flex;gap:8px;margin:26px 0 30px}
+.dots i{width:24px;height:3px;border-radius:2px;background:var(--hair);cursor:pointer;transition:width .25s,background .25s}
+.dots i.on{width:44px;background:var(--pink)}
+.feats{display:grid;gap:16px}
+.feat{display:flex;gap:13px;align-items:flex-start;font-size:14.5px;color:var(--ink2)}
+.feat b{color:var(--ink);font-weight:640;margin-right:6px}
+.tick{flex:0 0 19px;height:19px;border-radius:50%;background:rgba(194,36,60,.10);margin-top:2px;display:grid;place-items:center}
+.tick svg{width:10px;height:10px;stroke:var(--pink);fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+
+/* 数据条 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:26px}
+.stat b{display:block;font-family:var(--mono);font-size:32px;letter-spacing:-.02em;font-weight:600;
+  font-variant-numeric:tabular-nums}
+.stat span{font-size:12.5px;color:var(--dim)}
+.dark .stat b{color:#121216}
+.dark .stat span{color:rgba(18,18,22,.45)}
+
+/* 下载 */
+.dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.dl a{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--cardLine);
+  border-radius:20px;padding:24px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.dl a:hover{transform:translateY(-4px);box-shadow:0 22px 50px rgba(0,0,0,.5);border-color:rgba(255,255,255,.16)}
+.dl h3{font-size:15.5px;margin:0 0 6px;display:flex;align-items:center;gap:8px;font-weight:640}
+.dl span{font-size:12.5px;color:var(--dim)}
+.dl em{font-style:normal;color:var(--pink);font-size:12px;margin-left:auto;letter-spacing:.02em}
+
+footer{padding:70px 0 90px;border-top:1px solid var(--hair);color:var(--dim);font-size:12.5px}
+footer a{color:var(--ink2);text-decoration:none;margin-right:20px;transition:color .2s}
+footer a:hover{color:var(--pink)}
+.footmark{display:flex;align-items:center;gap:10px;margin-bottom:18px;color:var(--ink);font-weight:600}
+
+@media (max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:8px}
+  .stage{height:320px;order:-1}
+  .mascot{width:min(80%,310px);margin-bottom:-56px}
+  .badge{display:block;font-size:10.5px;padding:5px 10px;max-width:47%;white-space:normal;
+    line-height:1.35;text-align:center;border-radius:13px}
+  .badge.one{left:0;top:5%}
+  .badge.two{right:0;top:41%}
+  .badge.three{left:2%;bottom:15%;max-width:52%}
+  .show{grid-template-columns:1fr;gap:34px}
+  .screens{height:440px}
+  .screens .ph{width:230px;height:409px;box-sizing:content-box;border-width:8px;border-radius:34px}
+  .dark .wrap{padding:0 30px}
+  section{padding:76px 0}
+  .nav nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+::selection{background:rgba(194,36,60,.16)}
+img{-webkit-user-drag:none}
+
+/* 开场 */
+#intro{position:fixed;inset:0;z-index:90;background:#0B0B0E;display:grid;place-items:center;
+  animation:introOut .8s ease 2.1s forwards;pointer-events:none}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro.gone{opacity:0;visibility:hidden}
+#intro .mark{width:26px;height:26px;fill:#C2243C;transform:scale(.6);opacity:0;
+  animation:markIn .7s cubic-bezier(.22,.7,.3,1) .1s forwards}
+@keyframes markIn{to{transform:scale(1) rotate(90deg);opacity:1}}
+#intro .line{position:absolute;height:2px;width:0;background:#C2243C;border-radius:2px;
+  animation:lineIn .5s cubic-bezier(.22,.7,.3,1) .75s forwards}
+@keyframes lineIn{to{width:120px}}
+#intro .word{margin-top:64px;font-size:13px;letter-spacing:.42em;color:rgba(244,242,236,.5);opacity:0;
+  animation:wordIn .6s ease 1s forwards}
+@keyframes wordIn{to{opacity:1}}
+#intro .mark{position:absolute}
+
+/* 光标柔光（桌面） */
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--pink),#E86A7C);
+  z-index:50;transition:width .12s linear}
+.dark{position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;transition:background .2s;
+  background:radial-gradient(360px 360px at var(--mx,50%) var(--my,40%), rgba(194,36,60,.22), transparent 70%)}
+#glow{position:fixed;width:420px;height:420px;border-radius:50%;pointer-events:none;z-index:1;
+  background:radial-gradient(circle, rgba(194,36,60,.10), rgba(194,36,60,0) 62%);
+  transform:translate(-50%,-50%);opacity:0;transition:opacity .5s;filter:blur(10px)}
+body.mouse #glow{opacity:1}
+</style>
+</head>
+<body>
+<div id="intro" aria-hidden="true">
+  <svg class="mark" viewBox="0 0 24 24"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>
+  <span class="line"></span>
+  <div class="word">ASTER</div>
+</div>
+<div id="bar"></div>
+<div id="glow"></div>
+<div class="grain"></div>
+
+<header id="hd">
+  <div class="wrap nav">
+    <div class="brand"><svg viewBox="0 0 24 24"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</div>
+    <nav>
+      <a href="#idea">理念</a>
+      <a href="#client">手机窗口</a>
+      <a href="#how">多端</a>
+      <a href="#dl">下载</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow rise"><i></i>住在你电脑里的数字个体</div>
+        <h1 class="rise">Ta 会记得，<br>也会替你把<span class="hl">事做完</span></h1>
+        <p class="lead rise">Aster 住在你的电脑里。说过的话、做过的活、你们走到哪儿了，都留在本机——不上传，也没有云端备份。</p>
+        <div class="cta rise">
+          <a class="btn ink" href="#dl">下载</a>
+          <a class="btn ghost" href="#idea">看它在做什么</a>
+        </div>
+        <div class="meta rise">记忆、情绪、工作记录全部在本机 · 可导出 · 可迁移</div>
+      </div>
+      <div class="stage" id="stage">
+        <div class="halo"></div>
+        <div class="ring"></div>
+        <div class="ring b"></div>
+        <div class="mascot" id="mascot" role="img" aria-label="Aster"></div>
+        <div class="badge one">记得你说过的事</div>
+        <div class="badge two">有情绪，会回来</div>
+        <div class="badge three">能读文件、写文档、跑代码</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="idea">
+    <div class="wrap">
+      <h2 class="rise">Ta 是个怎样的人</h2>
+      <p class="lead rise">我们没打算造一个真有自我意识的 AI。只是想给 Ta 一处能久住的地方：会靠近，也会疏离；闹过情绪，自己会回来。</p>
+      <div class="cards">
+        <div class="card rise"><div class="num">01　记得住</div><h3>提过一次，就不用再说</h3><p>Ta 会把你说过的事记下来，久了自己变淡；你哪天再提起，Ta 又想起来。</p></div>
+        <div class="card rise"><div class="num">02　有状态</div><h3>情绪不是装饰</h3><p>累的时候话短，被逗会顶回来。心情真的会改变 Ta 怎么跟你说话。</p></div>
+        <div class="card rise"><div class="num">03　能上手</div><h3>会动手，也知道停</h3><p>读文件、写文档、查资料、改代码。删除、外发、花钱，都会先停下来问你一句。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="story" id="story">
+    <div class="story-stage">
+      <div class="story-left">
+        <div class="scene on" data-i="0">
+          <div class="no">01 / 说一句</div>
+          <h3>一句话交出去，<br>剩下的 Ta 自己排</h3>
+          <p>不用学怎么用，也不用找菜单。你按平时说话的方式讲，Ta 先问清楚，再动手。</p>
+          <div class="quote">「帮我把桌面那三份报价单按日期排一下。」</div>
+        </div>
+        <div class="scene" data-i="1">
+          <div class="no">02 / 拆开做</div>
+          <h3>拆成几步，<br>每一步都看得见</h3>
+          <p>读桌面、比对日期、生成汇总表。做哪一步、动了哪个文件，都在界面上摆着。</p>
+          <div class="quote">三步，四次调用，一份汇总表。</div>
+        </div>
+        <div class="scene" data-i="2">
+          <div class="no">03 / 做完说一声</div>
+          <h3>做完会回来找你，<br>卡住也会先说</h3>
+          <p>结果落在桌面，Ta 回来告诉你放在哪儿。中途卡住，Ta 不会闷着，会先开口问你。</p>
+          <div class="quote">「汇总表放桌面了，两份一周内到期，我用红色标了。」</div>
+        </div>
+        <div class="scene" data-i="3">
+          <div class="no">04 / 记得住</div>
+          <h3>这次说过的，<br>下次不必再说</h3>
+          <p>你说过的事留在记忆里，久了会淡，你提一句又会亮回来。忘掉哪条，也由你决定。</p>
+          <div class="quote">「他喜欢安静一点的界面，不喜欢花哨。」</div>
+        </div>
+      </div>
+      <div class="story-right" id="storyRight">
+        <div class="ph on"><img src="shots3/phone1.png?v=6" alt=""></div>
+        <div class="ph"><img src="shots3/phone2.png?v=6" alt=""></div>
+        <div class="ph"><img src="shots3/phone3.png?v=6" alt=""></div>
+        <div class="ph"><img src="shots3/phone4.png?v=6" alt=""></div>
+      </div>
+      <div class="story-dots" id="storyDots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </section>
+
+  <section id="client">
+    <div class="wrap show">
+      <div class="screens" id="screens">
+        <div class="ph on"><img src="shots3/phone1.png?v=6" alt="对话"></div>
+        <div class="ph"><img src="shots3/phone2.png?v=6" alt="工具"></div>
+        <div class="ph"><img src="shots3/phone3.png?v=6" alt="日程"></div>
+        <div class="ph"><img src="shots3/phone4.png?v=6" alt="记忆"></div>
+      </div>
+      <div>
+        <h2 class="rise">手机上是 Ta，不是另一个 Ta</h2>
+        <p class="lead rise">手机不跑模型。记忆、性格、关系都在电脑上，它只是连过去的一扇窗。连不上时，你还能看到最近的对话，也能先把要说的话记下来。</p>
+        <div class="dots" id="dots"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="feats rise">
+          <div class="feat"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>对话</b>长按可以复制或引用，回复会接上你引的那一句</span></div>
+          <div class="feat"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>派活</b>一句话交给 Ta，拆步骤、调工具，产物落到桌面</span></div>
+          <div class="feat"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>主动</b>任务卡住或做完了，Ta 会先开口，不用你盯着</span></div>
+          <div class="feat"><span class="tick"><svg viewBox="0 0 24 24"><path d="M4 12.5 9.5 18 20 6.5"/></svg></span><span><b>离线</b>连不上电脑时，看得到缓存，也记得住你问过的事</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" style="padding-top:20px">
+    <div class="dark">
+      <div class="wrap" style="padding-top:96px;padding-bottom:96px">
+        <h2 class="rise">一份记忆，几扇窗</h2>
+        <p class="lead rise">电脑是 Ta 唯一的家。换设备，不会多出第二个 Ta；换模型，只换掉脑子，不换掉你们攒下的东西。</p>
+        <div class="stats">
+          <div class="stat rise"><b>1</b><span>份记忆，只在你电脑上</span></div>
+          <div class="stat rise"><b>0</b><span>条对话经过我们服务器</span></div>
+          <div class="stat rise"><b>3</b><span>档权限，删除永远先问</span></div>
+          <div class="stat rise"><b>随时</b><span>导出、迁移、彻底删除</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="dl">
+    <div class="wrap">
+      <h2 class="rise">从这台电脑开始</h2>
+      <p class="lead rise">先装电脑端，它才是 Ta 住的地方。手机是之后的事：装好，连上，剩下的交给 Ta。</p>
+      <div class="dl">
+        <a class="rise" href="https://github.com/horizon-66/aster/releases/latest"><h3>macOS<em>推荐</em></h3><span>Apple 芯片 · .dmg</span></a>
+        <a class="rise" href="https://github.com/horizon-66/aster/releases/latest"><h3>Windows</h3><span>Windows 10 / 11 · .exe</span></a>
+        <a class="rise" href="https://github.com/horizon-66/aster/releases/latest"><h3>Android</h3><span>8.0 以上 · .apk</span></a>
+        <a class="rise" href="https://github.com/horizon-66/aster/releases/latest"><h3>HarmonyOS</h3><span>5.0 以上 · .hap</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="footmark"><svg width="14" height="14" viewBox="0 0 24 24" fill="#C2243C"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</div>
+    <div style="margin-bottom:14px">
+      <a href="privacy.html">隐私政策</a><a href="terms.html">用户协议</a><a href="docs.html">安装说明</a>
+      <a href="https://github.com/horizon-66/aster" target="_blank" rel="noopener">源码</a>
+    </div>
+    <div>© 2026 Aster · 记忆与情绪存于本机，不上传</div>
+  </div>
+</footer>
+
+<script>
+document.body.classList.add('js');
+const hd = document.getElementById('hd');
+addEventListener('scroll', () => hd.classList.toggle('solid', scrollY > 20), {passive:true});
+
+/* 滚动入场 */
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+}, {threshold:.14, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.rise').forEach((el,i) => {
+  el.style.transitionDelay = (i % 5) * 0.06 + 's';
+  io.observe(el);
+});
+/* 卡片一张张翻开 */
+(function(){
+  const cards = [...document.querySelectorAll('.card')];
+  const io3 = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const i = cards.indexOf(e.target);
+      e.target.style.transitionDelay = (i % 3) * 0.13 + 's';
+      e.target.classList.add('open');
+      io3.unobserve(e.target);
+    });
+  }, {threshold:.25, rootMargin:'0px 0px -6% 0px'});
+  cards.forEach(c => io3.observe(c));
+  setTimeout(() => cards.forEach(c => c.classList.add('open')), 2600);
+})();
+
+/* 兜底：无论观察器是否触发，两秒后全部显示 */
+setTimeout(() => document.querySelectorAll('.rise').forEach(el => el.classList.add('in')), 2000);
+
+/* 吉祥物跟随鼠标轻微倾斜 */
+(function(){
+  const stage = document.getElementById('stage'), m = document.getElementById('mascot');
+  if (!stage || !m) return;
+  let raf = null;
+  stage.addEventListener('mousemove', e => {
+    const r = stage.getBoundingClientRect();
+    const dx = (e.clientX - r.left - r.width/2) / r.width;
+    const dy = (e.clientY - r.top - r.height/2) / r.height;
+    if (raf) cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(() => {
+      m.style.transform = 'rotateY(' + (dx*10).toFixed(2) + 'deg) rotateX(' + (-dy*8).toFixed(2) + 'deg)';
+    });
+  });
+  stage.addEventListener('mouseleave', () => { m.style.transform = ''; });
+})();
+
+/* 顶部进度条 */
+(function(){
+  const bar = document.getElementById('bar');
+  const upd = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h > 0 ? (scrollY / h) * 100 : 0) + '%';
+  };
+  addEventListener('scroll', upd, {passive:true});
+  addEventListener('resize', upd);
+  upd();
+})();
+
+/* 卡片跟随指针轻微倾斜 */
+if (matchMedia('(pointer:fine)').matches){
+  document.querySelectorAll('.card, .dl a').forEach(el => {
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - .5;
+      const dy = (e.clientY - r.top) / r.height - .5;
+      el.classList.add('tilting');
+      el.style.transform = 'perspective(900px) rotateX(' + (-dy * 5).toFixed(2) +
+        'deg) rotateY(' + (dx * 7).toFixed(2) + 'deg) translateY(-4px)';
+    });
+    el.addEventListener('pointerleave', () => {
+      el.classList.remove('tilting');
+      el.style.transform = '';
+    });
+  });
+  /* 深色区光斑跟随 */
+  const dk = document.querySelector('.dark');
+  if (dk) dk.addEventListener('pointermove', e => {
+    const r = dk.getBoundingClientRect();
+    dk.style.setProperty('--mx', ((e.clientX - r.left) / r.width * 100).toFixed(1) + '%');
+    dk.style.setProperty('--my', ((e.clientY - r.top) / r.height * 100).toFixed(1) + '%');
+  });
+}
+
+/* 滚动叙事：一幕一幕翻 */
+(function(){
+  const sec = document.getElementById('story');
+  if (!sec) return;
+  const scenes = [...sec.querySelectorAll('.scene')];
+  const phs = [...sec.querySelectorAll('.story-right .ph')];
+  const dots = [...sec.querySelectorAll('.story-dots i')];
+  let cur = -1, ticking = false;
+  function update(){
+    const r = sec.getBoundingClientRect();
+    const total = sec.offsetHeight - innerHeight;
+    const p = Math.min(1, Math.max(0, -r.top / Math.max(1, total)));
+    let i = Math.min(scenes.length - 1, Math.floor(p * scenes.length + 0.15));
+    if (i !== cur){
+      cur = i;
+      scenes.forEach((el, k) => el.classList.toggle('on', k === i));
+      phs.forEach((el, k) => el.classList.toggle('on', k === i));
+      dots.forEach((el, k) => el.classList.toggle('on', k === i));
+    }
+    ticking = false;
+  }
+  addEventListener('scroll', () => {
+    if (!ticking){ ticking = true; requestAnimationFrame(update); }
+  }, {passive:true});
+  addEventListener('resize', update);
+  /* 点圆点跳到那一幕 */
+  dots.forEach((d, k) => d.addEventListener('click', () => {
+    const total = sec.offsetHeight - innerHeight;
+    const y = sec.offsetTop + (total * (k + 0.5)) / scenes.length;
+    scrollTo({top: y, behavior: 'smooth'});
+  }));
+  update();
+})();
+
+/* 截图轮播 */
+(function(){
+  const phs = [...document.querySelectorAll('#screens .ph')];
+  const dots = [...document.querySelectorAll('#dots i')];
+  let cur = 0, timer = null;
+  const show = n => {
+    cur = (n + phs.length) % phs.length;
+    phs.forEach((p,i) => p.classList.toggle('on', i === cur));
+    dots.forEach((d,i) => d.classList.toggle('on', i === cur));
+  };
+  const play = () => { stop(); timer = setInterval(() => show(cur+1), 3400); };
+  const stop = () => { if (timer) clearInterval(timer); timer = null; };
+  dots.forEach((d,i) => d.addEventListener('click', () => { show(i); play(); }));
+  const box = document.getElementById('screens');
+  box.addEventListener('mouseenter', stop);
+  box.addEventListener('mouseleave', play);
+  /* 左右滑、左右键也能翻 */
+  let sx = null;
+  box.addEventListener('touchstart', e => { sx = e.touches[0].clientX; stop(); }, {passive:true});
+  box.addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 36) show(cur + (dx < 0 ? 1 : -1));
+    sx = null; play();
+  }, {passive:true});
+  addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { show(cur + 1); play(); }
+    if (e.key === 'ArrowLeft') { show(cur - 1); play(); }
+  });
+  play();
+})();
+
+/* 开场：本次会话只看一次 */
+(function(){
+  const intro = document.getElementById('intro');
+  if (sessionStorage.getItem('site.intro') === '1') { intro.remove(); return; }
+  sessionStorage.setItem('site.intro', '1');
+  setTimeout(() => intro.classList.add('gone'), 1750);
+  setTimeout(() => intro.remove(), 2600);
+})();
+
+/* 光标柔光 */
+(function(){
+  if (!matchMedia('(pointer:fine)').matches) return;
+  const g = document.getElementById('glow');
+  addEventListener('mousemove', e => {
+    document.body.classList.add('mouse');
+    g.style.left = e.clientX + 'px';
+    g.style.top = e.clientY + 'px';
+  }, {passive:true});
+  addEventListener('mouseleave', () => document.body.classList.remove('mouse'));
+})();
+
+/* 数字滚动 */
+(function(){
+  const els = document.querySelectorAll('.stat b');
+  const io2 = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const el = e.target, raw = el.textContent.trim();
+      const m = raw.match(/^(\d+)(.*)$/);
+      if (!m) { io2.unobserve(el); return; }
+      const target = +m[1], suffix = m[2] || '', t0 = performance.now();
+      const step = now => {
+        const p = Math.min(1, (now - t0) / 900);
+        const v = Math.round(target * (1 - Math.pow(1 - p, 3)));
+        el.textContent = v + suffix;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      el.textContent = '0' + suffix;
+      requestAnimationFrame(step);
+      io2.unobserve(el);
+    });
+  }, {threshold:.6});
+  els.forEach(el => io2.observe(el));
+})();
+
+/* 吉祥物随滚动轻移 */
+(function(){
+  const m = document.getElementById('mascot');
+  if (!m) return;
+  addEventListener('scroll', () => {
+    const y = Math.min(scrollY, 700);
+    if (!m.matches(':hover')) m.style.translate = '0 ' + (y * -0.04).toFixed(1) + 'px';
+  }, {passive:true});
+})();
+</script>
+</body>
+</html>

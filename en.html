@@ -4,17 +4,17 @@
 <script>document.documentElement.className+=" js";</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
 <meta name="build" content="2026-11-25-a">
 <title>Aster — a digital being that remembers</title>
 <meta name="description" content="Aster lives on your own computer. Everything said, everything done, stays on this machine.">
-<link rel="icon" href="assets/mascot-clean.png">
+<link rel="icon" type="image/webp" href="assets/favicon-32.webp?v=14">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png?v=14">
+<link rel="apple-touch-icon" href="assets/favicon-180.png?v=14">
 <style>
 /* ══════════ tokens ══════════ */
 :root{
   --bg:#ECECEC; --bg-soft:#E4E4E4; --line:rgba(0,0,0,.11);
-  --fg:#0A0A0A; --fg2:rgba(0,0,0,.60); --fg3:rgba(0,0,0,.34);
+  --fg:#0A0A0A; --fg2:rgba(0,0,0,.60); --fg3:rgba(0,0,0,.55); --fg3-l:rgba(0,0,0,.48);
   --red:#FF3B3B; --red-soft:rgba(255,59,59,.10);
   --serif:"Songti SC","Source Han Serif SC","Noto Serif CJK SC",serif;
   --sans:"PingFang SC","Source Han Sans SC","Microsoft YaHei",system-ui,sans-serif;
@@ -25,11 +25,16 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 var(--sans);
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;cursor:none;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
-@media(pointer:coarse){body{cursor:auto}}
+/* 自定义光标：只在「脚本活着 + 精细指针」时接管。
+   脚本没跑起来、或在触屏上时，鼠标指针照旧，不会整页没指针。 */
+@media(pointer:fine){
+  body.cursor-fine,body.cursor-fine a,body.cursor-fine button,body.cursor-fine .tl{cursor:none}
+}
 a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%}
+picture{display:block;width:100%}
 ::selection{background:rgba(255,73,73,.3)}
 .wrap{width:100%;max-width:1280px;margin:0 auto;padding:0 var(--pad)}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
@@ -117,7 +122,8 @@ h1 em{font-style:normal;color:var(--red)}
   background:radial-gradient(circle,rgba(255,73,73,.26),transparent 66%);filter:blur(18px)}
 .ring1{width:74%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.06)}
 .ring2{width:92%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(255,255,255,.032)}
-.mascot{width:min(86%,430px);aspect-ratio:1;background:url(assets/mascot-light.png) center/contain no-repeat;
+.mascot{width:min(86%,430px);aspect-ratio:1}
+.mascot img{width:100%;height:100%;object-fit:contain;
   animation:float 6.6s ease-in-out infinite;
   -webkit-mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%);
   mask-image:linear-gradient(to bottom,#000 86%,rgba(0,0,0,0) 100%)}
@@ -129,19 +135,20 @@ h1 em{font-style:normal;color:var(--red)}
 .bub.b{right:-2%;top:47%}
 .bub.c{left:3%;bottom:13%}
 @media(max-width:900px){
-  .hero{padding:110px 0 50px;min-height:auto}
-  .hero .wrap{grid-template-columns:1fr;gap:16px}
-  .stage{height:min(46vh,340px);order:-1;overflow:visible}
-  .mascot{width:min(68%,250px)}
+  .hero{padding:86px 0 40px;min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;gap:6px}
+  /* 手机：先说人话，再看形象。原来吉祥物排在最前，标题被顶到 y=531，CTA 掉出首屏 */
+  .stage{height:min(32vh,248px);order:2;overflow:visible;margin-top:6px}
+  .mascot{width:min(54%,196px)}
   .bub{font-size:10.5px;padding:6px 11px}
-  .bub.a{left:0;top:6%}.bub.b{right:0;top:52%}.bub.c{display:none}
+  .bub.a{left:0;top:2%}.bub.b{right:0;top:54%}.bub.c{display:none}
 }
 
 /* ══════════ 跑马灯 ══════════ */
 .marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);
   padding:22px 0;overflow:hidden;display:flex;gap:0}
 .marquee .track{display:flex;gap:56px;white-space:nowrap;animation:mv 42s linear infinite;will-change:transform}
-.marquee .track span{font-family:var(--serif);font-size:clamp(18px,2.2vw,30px);color:var(--fg3);letter-spacing:.04em}
+.marquee .track span{font-family:var(--serif);font-size:clamp(18px,2.2vw,30px);color:var(--fg3-l);letter-spacing:.04em}
 .marquee .track span b{color:var(--red);font-weight:400}
 @keyframes mv{to{transform:translateX(-50%)}}
 
@@ -202,7 +209,7 @@ html.js .on h1 .ln>i,html.js .on h2 .ln>i,html.js h1.on .ln>i,html.js h2.on .ln>
 .shots img.on{opacity:1;transform:none}
 .wtabs{display:flex;gap:6px;margin-top:20px;flex-wrap:wrap}
 .wtabs button{appearance:none;background:none;border:1px solid rgba(0,0,0,.14);
-  color:var(--fg3);font-size:12px;padding:7px 15px;border-radius:99px;cursor:none;
+  color:var(--fg3);font-size:12px;padding:7px 15px;border-radius:99px;
   transition:color .3s,border-color .3s,background .3s}
 .wtabs button.on{color:var(--fg);border-color:#0A0A0A;background:rgba(0,0,0,.04)}
 .wtabs button:hover{color:var(--fg)}
@@ -231,8 +238,11 @@ html.js .on h1 .ln>i,html.js .on h2 .ln>i,html.js h1.on .ln>i,html.js h2.on .ln>
 
 
 .pbar{display:flex;gap:6px;margin:26px 0 26px}
-.pbar i{width:24px;height:1.5px;background:rgba(0,0,0,.16);cursor:none;transition:width .3s,background .3s}
-.pbar i.on{width:44px;background:var(--red)}
+.pbar button{position:relative;width:24px;height:26px;background:none;border:0;padding:0;transition:width .3s}
+.pbar button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;
+  background:rgba(0,0,0,.16);transition:background .3s}
+.pbar button.on{width:44px}
+.pbar button.on::after{background:var(--red)}
 .plist{display:grid;gap:16px}
 .pitem{display:flex;gap:14px;align-items:flex-start;color:var(--fg2);font-size:14px}
 .pitem b{color:var(--fg);font-weight:600;margin-right:8px}
@@ -289,8 +299,10 @@ html.js .on h1 .ln>i,html.js .on h2 .ln>i,html.js h1.on .ln>i,html.js h2.on .ln>
 .svis{position:relative;height:100vh;display:grid;place-items:center;overflow:hidden}
 .svis .dev{position:absolute;width:316px}
 .sprog{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:6px;z-index:4}
-.sprog i{width:30px;height:1.5px;background:rgba(0,0,0,.16);cursor:none}
-.sprog i.on{background:var(--red)}
+.sprog button{position:relative;width:30px;height:26px;background:none;border:0;padding:0}
+.sprog button::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.5px;margin-top:-.75px;
+  background:rgba(0,0,0,.16);transition:background .3s}
+.sprog button.on::after{background:var(--red)}
 @media(min-width:901px){.story{height:400vh}}
 @media(max-width:900px){
   .pin{position:static;height:auto;grid-template-columns:1fr;gap:8px;overflow:visible}
@@ -402,8 +414,10 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 .dvis{position:relative;width:100%;display:grid;place-items:center}
 .dvis .macw{width:100%}
 .dprog{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);display:flex;gap:5px;z-index:4}
-.dprog i{width:22px;height:2px;border-radius:2px;background:rgba(0,0,0,.14)}
-.dprog i.on{background:var(--red)}
+.dprog button{position:relative;width:22px;height:24px;background:none;border:0;padding:0}
+.dprog button::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;
+  border-radius:2px;background:rgba(0,0,0,.14);transition:background .3s}
+.dprog button.on::after{background:var(--red)}
 @media(min-width:901px){.dstory{height:960vh}}
 @media(max-width:900px){
   .dstory{height:auto;padding:84px 0 40px}
@@ -441,13 +455,22 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 /* 手机上：头部分两行——上面 logo，下面一条可横滑的导航，中英切换固定右上角，谁都不挤掉谁
    2026-11-27 补回：这条规则之前只存在于线上仓库，主仓库的 site/ 是老版本，推上去把手机导航覆盖没了 */
 @media(max-width:900px){
-  .top{height:auto;padding:9px 0}
-  .top .wrap{flex-wrap:wrap;row-gap:7px;align-items:center}
+  .top{height:auto;padding:8px 0}
+  .top .wrap{flex-wrap:wrap;row-gap:4px;align-items:center}
   .logo{order:1;flex:0 0 auto}
-    .top nav{order:3;flex:1 0 100%;display:flex;align-items:center;gap:13px;overflow-x:auto;max-width:100%;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:2px 0 1px}
+  .mtools{order:2}
+    .top nav{order:3;flex:1 0 100%;display:flex;align-items:center;gap:2px;overflow-x:auto;max-width:100%;
+    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0;
+    -webkit-mask-image:linear-gradient(90deg,#000 92%,transparent 100%);
+    mask-image:linear-gradient(90deg,#000 92%,transparent 100%)}
   .top nav::-webkit-scrollbar{display:none}
-  .top nav a{font-size:11.5px;white-space:nowrap}
+  .top nav a{font-size:12.5px;white-space:nowrap;padding:10px 7px}
+  .top nav a::after{bottom:5px}
+  .top nav a[aria-current="true"]{color:var(--fg)}
+  .top nav a[aria-current="true"]::after{right:0}
+}
+@media(max-width:400px){
+  .top nav a{font-size:12px;padding:10px 5px}
 }
 
 /* 四件事：卡片按功能网格那套来（红色小图标 + 等宽小标 + 宋体标签），上下两行等高 */
@@ -466,7 +489,11 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media(max-width:900px){.scn-grid{grid-template-columns:1fr;grid-auto-rows:auto}}
 
 /* 01 会长的：四条可点，右边换成对应说明文 */
-.timeline .tl{cursor:pointer;transition:opacity .3s}
+.timeline .tl{transition:opacity .3s}
+.timeline button.tl{appearance:none;-webkit-appearance:none;background:none;border:0;margin:0;
+  padding:0 0 34px 26px;width:100%;text-align:left;font:inherit;color:inherit;display:block}
+.timeline button.tl .tl-d{display:block}
+.timeline button.tl .tl-c{display:block}
 .timeline .tl:not(.on){opacity:.55}
 .timeline .tl:hover{opacity:.9}
 #grow .tl:not(.on)::before{background:var(--bg);border:1px solid rgba(0,0,0,.22);box-shadow:none}
@@ -502,28 +529,72 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
 @media(max-width:900px){
     }
 
+/* ══════════ 可访问性 ══════════ */
+:focus{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+:focus:not(:focus-visible){outline:none}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:3px}
+.timeline button.tl:focus-visible{outline-offset:-2px}
+.skip{position:fixed;left:14px;top:14px;z-index:200;transform:translateY(-200%);
+  background:#0A0A0A;color:#fff;font-size:13px;padding:11px 18px;border-radius:99px;
+  transition:transform .25s cubic-bezier(.22,.7,.3,1)}
+.skip:focus,.skip:focus-visible{transform:none}
+/* 锚点别被固定顶栏盖住 */
+section{scroll-margin-top:88px}
+@media(max-width:900px){section{scroll-margin-top:102px}}
+
+/* 顶栏右侧：语言 + 下载，手机上永远在第一行 */
+.mtools{display:flex;align-items:center;gap:12px}
+.mcta{display:none}
+.langsw{display:flex;align-items:center;gap:2px;font-family:var(--mono);font-size:10.5px;letter-spacing:.14em}
+.langsw a{color:var(--fg2);padding:6px 9px;border-radius:99px;border:1px solid transparent;
+  transition:color .2s,border-color .2s,background .2s}
+.langsw a:hover{color:var(--fg)}
+.langsw a[aria-current="true"]{color:var(--fg);border-color:rgba(0,0,0,.16);background:rgba(255,255,255,.6)}
+@media(max-width:900px){
+  .mtools{gap:8px}
+  .langsw a{padding:7px 7px;font-size:10px}
+  .mcta{display:inline-flex;align-items:center;font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    color:var(--fg);border:1px solid rgba(0,0,0,.22);border-radius:99px;padding:8px 14px;
+    background:rgba(255,255,255,.72);transition:background .25s,color .25s,border-color .25s}
+  .mcta:active{background:var(--red);color:#fff;border-color:var(--red)}
+}
+
+/* 回到顶部：手机上一页一万二像素，总得给个出口 */
+.totop{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:70;
+  width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
+  background:rgba(255,255,255,.86);backdrop-filter:blur(12px);display:grid;place-items:center;
+  opacity:0;pointer-events:none;transform:translateY(10px);
+  transition:opacity .3s,transform .3s cubic-bezier(.22,.7,.3,1)}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop svg{width:17px;height:17px;stroke:var(--fg);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
 </style>
 </head>
 <body>
 <div class="back"></div><div class="grid"></div><div class="grain"></div>
-<div id="bar"></div><div id="ring"></div><div id="dot"></div>
+<div id="bar" aria-hidden="true"></div><div id="ring" aria-hidden="true"></div><div id="dot" aria-hidden="true"></div>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#"><svg viewBox="0 0 24 24"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</a>
-    <nav>
+    <a class="logo" href="#"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</a>
+    <nav aria-label="Main navigation">
       <a href="#desktop">Desktop</a>
       <a href="#phone">Phone</a>
       <a href="#scenes">Scenes</a>
       <a href="#features">Features</a>
       <a href="#story">How it works</a>
       <a href="docs-en.html">Guide</a>
-      <a href="#dl">Download</a>
-      <a href="index.html">中文</a><a href="en.html" class="on">EN</a></nav>
+      <a href="#dl">Download</a></nav>
+    <div class="mtools">
+      <div class="langsw">
+        <a href="index.html" hreflang="zh-Hans" onclick="localStorage.setItem('lang','zh')">中文</a><a href="en.html" aria-current="true" hreflang="en">EN</a></div>
+      <a class="mcta" href="#dl">Download</a>
+    </div>
 </div>
 </header>
 
-<main>
+<main id="main">
   <section class="hero">
     <div class="wrap">
       <div>
@@ -537,10 +608,10 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <div class="hint rv">macOS · Windows · Android · HarmonyOS</div>
       </div>
       <div class="stage" id="stage">
-        <div class="layer" data-depth="0.4"><div class="halo"></div></div>
-        <div class="layer" data-depth="0.7"><div class="ring2"></div></div>
-        <div class="layer" data-depth="1.1"><div class="ring1"></div></div>
-        <div class="layer" data-depth="2.2"><div class="mascot"></div></div>
+        <div class="layer" aria-hidden="true" data-depth="0.4"><div class="halo"></div></div>
+        <div class="layer" aria-hidden="true" data-depth="0.7"><div class="ring2"></div></div>
+        <div class="layer" aria-hidden="true" data-depth="1.1"><div class="ring1"></div></div>
+        <div class="layer" aria-hidden="true" data-depth="2.2"><picture class="mascot"><source type="image/webp" srcset="assets/mascot-light.webp?v=14"><img src="assets/mascot-light.png" alt=""></picture></div>
         <div class="bub a">Keeps what you told it</div>
         <div class="bub b">Has moods, comes back</div>
         <div class="bub c">Reads files, writes docs, runs code</div>
@@ -548,7 +619,7 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 
-  <div class="marquee"><div class="track" id="track"></div></div>
+  <div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
 
   <section id="grow" class="sec" data-no="01">
     <div class="wrap">
@@ -557,10 +628,10 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <p class="lead rv">Fresh out of the box, Ta knows nothing. Every conversation after leaves something behind.</p>
       <div class="grow-grid">
       <div class="timeline">
-        <div class="tl rv on" data-i="0"><div class="tl-d">First look</div><div class="tl-c"><b>Blank</b><span>No history yet. It can only answer.</span></div></div>
-        <div class="tl rv" data-i="1"><div class="tl-d">After a few words</div><div class="tl-c"><b>Habits form</b><span>Your hours, your taste, the deadlines that come around again.</span></div></div>
-        <div class="tl rv" data-i="2"><div class="tl-d">After a while</div><div class="tl-c"><b>Half a sentence</b><span>What you left unsaid still lines up.</span></div></div>
-        <div class="tl rv" data-i="3"><div class="tl-d">After long enough</div><div class="tl-c"><b>Knows when to stop</b><span>Reads your state before it speaks: silent when silence is right, one line when that is enough.</span></div></div>
+        <button type="button" class="tl rv on" data-i="0" aria-pressed="true"><span class="tl-d">First look</span><span class="tl-c"><b>Blank</b><span>No history yet. It can only answer.</span></span></button>
+        <button type="button" class="tl rv" data-i="1" aria-pressed="false"><span class="tl-d">After a few words</span><span class="tl-c"><b>Habits form</b><span>Your hours, your taste, the deadlines that come around again.</span></span></button>
+        <button type="button" class="tl rv" data-i="2" aria-pressed="false"><span class="tl-d">After a while</span><span class="tl-c"><b>Half a sentence</b><span>What you left unsaid still lines up.</span></span></button>
+        <button type="button" class="tl rv" data-i="3" aria-pressed="false"><span class="tl-d">After long enough</span><span class="tl-c"><b>Knows when to stop</b><span>Reads your state before it speaks: silent when silence is right, one line when that is enough.</span></span></button>
       </div>
         <aside class="grow-note">
           <p class="on">At install it knows nothing about you — no preferences, no habits, just a voice that answers.</p>
@@ -590,19 +661,19 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       </div>
       <div class="dvis">
         <div class="macw on" id="win">
-          <img class="mac" src="assets/macbook.png" alt="">
+          <picture><source type="image/webp" srcset="assets/macbook.webp?v=14"><img class="mac" src="assets/macbook.png" alt="Aster on desktop" loading="lazy" decoding="async"></picture>
           <div class="appwin" id="appwin">
             <div class="appbar"><i></i><i></i><i></i></div>
             <div class="appbody">
-              <img class="shot on" src="shots3/en-d-chat.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-work.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-mem.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-trip.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-role.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-code.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-debate.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-skill.png?v=1" alt="">
-              <img class="shot" src="shots3/en-d-set.png?v=1" alt="">
+              <picture><source type="image/webp" srcset="shots3/en-d-chat.webp?v=14"><img class="shot on" src="shots3/en-d-chat.png?v=1" alt="Aster on desktop: conversation" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-work.webp?v=14"><img class="shot" src="shots3/en-d-work.png?v=1" alt="Aster on desktop: workbench with queue and progress" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-mem.webp?v=14"><img class="shot" src="shots3/en-d-mem.png?v=1" alt="Aster on desktop: memory list" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-trip.webp?v=14"><img class="shot" src="shots3/en-d-trip.png?v=1" alt="Aster on desktop: schedule" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-role.webp?v=14"><img class="shot" src="shots3/en-d-role.png?v=1" alt="Aster on desktop: character settings" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-code.webp?v=14"><img class="shot" src="shots3/en-d-code.png?v=1" alt="Aster on desktop: code bench" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-debate.webp?v=14"><img class="shot" src="shots3/en-d-debate.png?v=1" alt="Aster on desktop: models debating" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-skill.webp?v=14"><img class="shot" src="shots3/en-d-skill.png?v=1" alt="Aster on desktop: skills" loading="lazy" decoding="async"></picture>
+              <picture><source type="image/webp" srcset="shots3/en-d-set.webp?v=14"><img class="shot" src="shots3/en-d-set.png?v=1" alt="Aster on desktop: settings" loading="lazy" decoding="async"></picture>
             </div>
           </div>
         </div>
@@ -611,25 +682,26 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     </div>
   </section>
 
+
   <section id="phone" class="sec" data-no="03">
     <div class="wrap phone">
       <div>
         <div class="kicker rv">03 — Phone</div>
         <h2 class="rv"><span class="ln"><i>On the phone it is Ta —</i></span><span class="ln"><i>not someone else.</i></span></h2>
         <p class="lead rv">No model runs here. When it cannot reach home, recent words are still there — and you can still say something first.</p>
-        <div class="pbar" id="pbar"><i class="on"></i><i></i><i></i><i></i></div>
+        <div class="pbar" id="pbar" role="group" aria-label="Phone screens"><button type="button" class="on" aria-label="Phone screens Chat" aria-current="true"></button><button type="button" aria-label="Phone screens Tasks"></button><button type="button" aria-label="Phone screens Schedule"></button><button type="button" aria-label="Phone screens Memory"></button></div>
         <div class="plist">
-          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M21 4v5h-5"/></svg></span><span><b>Talk</b>Long-press to copy or quote; the reply lands under that line</span></div>
-          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span><b>Assign</b>Hand over one sentence, the work lands on your desktop</span></div>
-          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Initiative</b>Stuck or done, Ta speaks first</span></div>
-          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24"><path d="M6 4h9l4 4v12H6z"/><path d="M9 13h7M9 17h4"/></svg></span><span><b>Offline</b>Cached words stay visible, and what you asked is kept</span></div>
+          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 1 1-3.2-6.4"/><path d="M21 4v5h-5"/></svg></span><span><b>Talk</b>Long-press to copy or quote; the reply lands under that line</span></div>
+          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h10M4 17h7"/></svg></span><span><b>Assign</b>Hand over one sentence, the work lands on your desktop</span></div>
+          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="4"/></svg></span><span><b>Initiative</b>Stuck or done, Ta speaks first</span></div>
+          <div class="pitem"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 4h9l4 4v12H6z"/><path d="M9 13h7M9 17h4"/></svg></span><span><b>Offline</b>Cached words stay visible, and what you asked is kept</span></div>
         </div>
       </div>
       <div class="devwrap" id="devwrap">
-        <div class="dev on"><img class="scr" src="shots3/en-talk.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-tool.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-trip.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-mem.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
+        <div class="dev on"><picture><source type="image/webp" srcset="shots3/en-talk.webp?v=14"><img class="scr" src="shots3/en-talk.png?v=1?v=13" alt="Aster on phone: chat" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-tool.webp?v=14"><img class="scr" src="shots3/en-tool.png?v=1?v=13" alt="Aster on phone: task progress" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-trip.webp?v=14"><img class="scr" src="shots3/en-trip.png?v=1?v=13" alt="Aster on phone: schedule" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-mem.webp?v=14"><img class="scr" src="shots3/en-mem.png?v=1?v=13" alt="Aster on phone: memory" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
       </div>
     </div>
   </section>
@@ -640,10 +712,10 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
       <h2 class="rv"><span class="ln"><i>Not the model.<br>Just four things.</i></span></h2>
       <p class="lead rv">Abstract capability lists say less than four concrete jobs: write, tidy, look up, keep company. All on this machine; every action leaves a record.</p>
             <div class="scn-grid rv">
-        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4Z"/><path d="M14 4l3 3"/></svg><span>01 / WRITE</span></div><b>Write</b><p>Drafts, weekly reports, proposals. Given a genre and a length, an outline comes first, then the prose; mark a line and only that line changes.</p></div>
-        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>02 / TIDY</span></div><b>Tidy files</b><p>Sorted by type, date or content; duplicates and stale files are listed first — whether to delete them is your call.</p></div>
-        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>03 / LOOK UP</span></div><b>Look things up</b><p>Searches the web and cites what it used; when nothing is found, it says so rather than inventing an answer.</p></div>
-        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2 4 4 0 017 2c0 4.6-7 9-7 9Z"/></svg><span>04 / STAY</span></div><b>Keep company</b><p>Remembers what was said and follows the thread; mood and tone shift with the day instead of staying fixed.</p></div>
+        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 9-9-3-3-9 9-1 4Z"/><path d="M14 4l3 3"/></svg><span>01 / WRITE</span></div><b>Write</b><p>Drafts, weekly reports, proposals. Given a genre and a length, an outline comes first, then the prose; mark a line and only that line changes.</p></div>
+        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7h6l2 2h10v10H3z"/></svg><span>02 / TIDY</span></div><b>Tidy files</b><p>Sorted by type, date or content; duplicates and stale files are listed first — whether to delete them is your call.</p></div>
+        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></svg><span>03 / LOOK UP</span></div><b>Look things up</b><p>Searches the web and cites what it used; when nothing is found, it says so rather than inventing an answer.</p></div>
+        <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7-4.4-7-9a4 4 0 017-2 4 4 0 017 2c0 4.6-7 9-7 9Z"/></svg><span>04 / STAY</span></div><b>Keep company</b><p>Remembers what was said and follows the thread; mood and tone shift with the day instead of staying fixed.</p></div>
       </div>
       <p class="lead rv" style="margin-top:18px">Small things too: mute, keep awake, where screenshots go and in what format, Finder hidden files and extensions, Dock side, light or dark — each change records the old value and can be undone.</p>
     </div>
@@ -653,7 +725,7 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
     <div class="wrap">
       <div class="kicker rv">05 — Everything</div>
       <h2 class="rv"><span class="ln"><i>Twenty-six small things</i></span></h2>
-      <p class="lead rv">Six groups, by use. Every line is something you can understand.</p>
+      <p class="lead rv">Six groups, by use. Every line is one plain sentence.</p>
       <div class="fgrid" id="fgrid"></div>
 
       <div class="ext">
@@ -661,10 +733,10 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         <h3 class="rv">Beyond what is built in</h3>
         <p class="rv">The twenty-six are a starting set, not a ceiling. Work you repeat can be written as a skill, or brought in from someone else; every step is recorded, and anything no longer needed can be removed.</p>
                   <div class="scn-grid rv">
-            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M4 20l4-1 9-9-3-3-9 9-1 4Z"/><path d="M14 4l3 3"/></svg><span>01 / WRITE</span></div><b>Write your own</b><p>Fold repeated operations into one, or wire in a script you already have.</p></div>
-            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M4 18h16"/></svg><span>02 / IMPORT</span></div><b>Import others'</b><p>Pick from the skill directory, or hand over a GitHub URL; installed, then callable.</p></div>
-            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M5 5h14"/><path d="M5 12h14"/><path d="M5 19h9"/></svg><span>03 / RECORD</span></div><b>Every call recorded</b><p>Which tool ran, which file changed — all on record.</p></div>
-            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/></svg><span>04 / REMOVE</span></div><b>Remove anytime</b><p>Skills are files; remove one and nothing is left behind.</p></div>
+            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20l4-1 9-9-3-3-9 9-1 4Z"/><path d="M14 4l3 3"/></svg><span>01 / WRITE</span></div><b>Write your own</b><p>Fold repeated operations into one, or wire in a script you already have.</p></div>
+            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v10"/><path d="M8 10l4 4 4-4"/><path d="M4 18h16"/></svg><span>02 / IMPORT</span></div><b>Import others'</b><p>Pick from the skill directory, or hand over a GitHub URL; installed, then callable.</p></div>
+            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5h14"/><path d="M5 12h14"/><path d="M5 19h9"/></svg><span>03 / RECORD</span></div><b>Every call recorded</b><p>Which tool ran, which file changed — all on record.</p></div>
+            <div class="scn"><div class="scn-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 7h14"/><path d="M9 7V5h6v2"/><path d="M7 7l1 12h8l1-12"/></svg><span>04 / REMOVE</span></div><b>Remove anytime</b><p>Skills are files; remove one and nothing is left behind.</p></div>
           </div>
       </div>
     </div>
@@ -705,17 +777,17 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
         </div>
       </div>
       <div class="svis" id="svis">
-        <div class="dev on"><img class="scr" src="shots3/en-talk.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-tool.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-trip.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
-        <div class="dev"><img class="scr" src="shots3/en-mem.png?v=1?v=13" alt=""><img class="bez" src="assets/device.png" alt=""></div>
+        <div class="dev on"><picture><source type="image/webp" srcset="shots3/en-talk.webp?v=14"><img class="scr" src="shots3/en-talk.png?v=1?v=13" alt="Aster on phone: chat" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-tool.webp?v=14"><img class="scr" src="shots3/en-tool.png?v=1?v=13" alt="Aster on phone: task progress" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-trip.webp?v=14"><img class="scr" src="shots3/en-trip.png?v=1?v=13" alt="Aster on phone: schedule" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="dev"><picture><source type="image/webp" srcset="shots3/en-mem.webp?v=14"><img class="scr" src="shots3/en-mem.png?v=1?v=13" alt="Aster on phone: memory" loading="lazy" decoding="async"></picture><picture><source type="image/webp" srcset="assets/device.webp?v=14"><img class="bez" src="assets/device.png" alt="" loading="lazy" decoding="async"></picture></div>
       </div>
-      <div class="sprog" id="sprog"><i class="on"></i><i></i><i></i><i></i></div>
+      <div class="sprog" id="sprog" role="group" aria-label="How it works: four acts"><button type="button" class="on" aria-label="How it works: four acts Say it" aria-current="true"></button><button type="button" aria-label="How it works: four acts Break it down"></button><button type="button" aria-label="How it works: four acts Report back"></button><button type="button" aria-label="How it works: four acts Remember"></button></div>
     </div>
   </section>
 
 
-  <section class="facts">
+  <section class="facts" aria-label="Four numbers">
     <div class="wrap row">
       <div class="fact"><b data-n="1">1</b><span>copy of memory, on this machine only</span></div>
       <div class="fact"><b data-n="0">0</b><span>conversations ever went through our servers</span></div>
@@ -734,11 +806,15 @@ footer .last{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;
   </section>
 </main>
 
+<button class="totop" id="totop" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
 <footer>
   <div class="wrap">
     <div class="top-row">
-      <div class="mark"><svg viewBox="0 0 24 24"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</div>
-      <nav>
+      <div class="mark"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.6 13.8 10 21 12l-7.2 2L12 21.4 10.2 14 3 12l7.2-2Z"/></svg>Aster</div>
+      <nav aria-label=Footer navigation>
         <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a>
         <a href="docs-en.html">Product guide</a>
       </nav>
@@ -753,7 +829,7 @@ if (localStorage.getItem('lang') === 'zh') location.replace('index.html');
 const GROUPS = [
   {ic:'chat', name:'Talk', items:[['Talk','Multi-turn chat, streams as it writes, can be read aloud'],['Voice','Transcribed locally; it hears you offline too'],['Images','Reads pictures, picks out text, compares versions'],['Quote','Copy or quote; the reply lands under that line']]},
   {ic:'book', name:'Memory', items:[['Memory','What you said, stored under tags'],['Fades','Grows faint with time, bright again when mentioned'],['Forget','Anything you would rather not keep, you delete'],['Handover','Recent things come along to a new device']]},
-  {ic:'tool', name:'Hands', items:[['Assign','One sentence becomes steps, taken one at a time'],['Desk','Queue, progress, output, retry'],['Video (beta)','One sentence to a cut — vertical, landscape, square, widescreen; edit a shot, switch aspect, preview one clip'],['Code','Open a job, edit code, run tests, roll back'],['Documents','Reads PDF, Word, Excel — and writes them'],['Lookup','Searches the web, answers with sources'],['Council','Several models propose, one version settles']]},
+  {ic:'tool', name:'Hands', items:[['Assign','One sentence becomes steps, taken one at a time'],['Desk','Queue, progress, output, retry'],['Video','One sentence to a cut; edit a shot, switch aspect, preview any second'],['Code','Open a job, edit code, run tests, roll back'],['Documents','Reads PDF, Word, Excel — and writes them'],['Lookup','Searches the web, answers with sources'],['Council','Several models propose, one version settles']]},
   {ic:'cal', name:'Days', items:[['Calendar','One sentence to file it; the time is read for you'],['Remind','Pushes when due; travel time worked out beforehand'],['Briefing','What is due today, and how to close it out'],['Initiative','Stuck or finished, Ta speaks first']]},
   {ic:'heart', name:'Alive', items:[['Mood','Eight hormones; mood really does change the tone'],['Bond','Closeness sets how often it speaks first, and how much'],['Character','Name, temperament, face — all changeable'],['Faces','Knows who you mean']]},
   {ic:'shield', name:'Floor', items:[['Permissions','Three levels; deletion always asks first'],['Self-patch','Patches must beat the test baseline, need your nod, roll back on regression'],['Pairing','Scan a code or type six digits to link phone and desktop'],['Export','Memory packaged up; carry on elsewhere'],['Devices','One memory; the desktop is its only home']]},
@@ -767,18 +843,19 @@ const ICONS = {
   shield:'<path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6Z"/><path d="M9 12l2 2 4-4"/>',
 };
 const DL = [
-  ['macOS','Apple silicon · .dmg','Recommended','https://github.com/horizon-66/aster/releases/latest/download/Aster-4.1.2-arm64.dmg'],
-  ['Windows','10 / 11 · .exe','','https://github.com/horizon-66/aster/releases/download/v4.1.1/Aster-Setup-4.1.1.exe'],
-  ['Android','8.0 and above · .apk','','https://github.com/horizon-66/aster/releases/download/v4.1.1/Aster-4.1.1.apk'],
+  ['macOS','Apple silicon · .dmg','Recommended','https://dl.asternest.net/downloads/Aster-4.3.0-arm64.dmg'],
+  ['Windows','10 / 11 · .exe','','https://dl.asternest.net/downloads/Aster-Setup-4.2.0.exe'],
+  ['Android','8.0 and above · .apk','','https://github.com/horizon-66/aster/releases/download/v4.1.1/Aster-4.2.0-debug.apk'],
   ['HarmonyOS','5.0 and above · .hap','','https://github.com/horizon-66/aster/releases/latest/download/Aster-4.1.2-harmony-app.zip'],
 ];
 
 document.body.classList.add('js');
+if (matchMedia('(pointer:fine)').matches) document.body.classList.add('cursor-fine');
 
 /* ───── 渲染 ───── */
 document.getElementById('fgrid').innerHTML = GROUPS.map(g => `
   <div class="fgroup rv">
-    <div class="fgroup-h"><svg viewBox="0 0 24 24">${ICONS[g.ic]}</svg><span>${g.name}</span></div>
+    <div class="fgroup-h"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICONS[g.ic]}</svg><span>${g.name}</span></div>
     <div class="flist">
       ${g.items.map(([k,v]) => `<div class="fi"><b>${k}</b><span>${v}</span></div>`).join('')}
     </div>
@@ -789,6 +866,8 @@ document.getElementById('dlrow').innerHTML = DL.map(([n,s,r,u]) => `
     <h3>${n}${r ? `<em>${r}</em>` : ''}</h3><span>${s}</span>
   </a>`).join('');
 
+var DL_ARIA = {"macOS":"Download for macOS (Apple silicon, .dmg)", "Windows":"Download for Windows (10 / 11, .exe)", "Android":"Download for Android (8.0+, .apk)", "HarmonyOS":"Download for HarmonyOS (5.0+, .hap)"};
+document.querySelectorAll('#dlrow a').forEach(function(a,i){ var nm=(DL[i]&&DL[i][0])||''; a.setAttribute('aria-label', DL_ARIA[nm]||nm); });
 const plain = 'What you said stays here · no account · no server · change the model, keep the memory · ';
 document.getElementById('track').innerHTML =
   `<span>${plain}<b>The memory is yours</b> · ${plain}<b>and it travels with you</b> · </span>`.repeat(2);
@@ -805,7 +884,7 @@ addEventListener('mousemove', e => {
   ring.style.transform = `translate(${rx.toFixed(1)}px,${ry.toFixed(1)}px) translate(-50%,-50%)`;
   requestAnimationFrame(loop);
 })();
-const HOT = 'a,button,.fi,.pitem,.dev,.dl a';
+const HOT = 'a,button,.tl,.pitem,.dev,.dl a';
 function bindHot(el){
   el.addEventListener('mouseenter', () => document.body.classList.add('hot'));
   el.addEventListener('mouseleave', () => document.body.classList.remove('hot'));
@@ -884,7 +963,8 @@ setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add
   function show(n){
     i = (n + devs.length) % devs.length;
     devs.forEach((d,k) => d.classList.toggle('on', k === i));
-    bars.forEach((b,k) => b.classList.toggle('on', k === i));
+    bars.forEach((b,k) => { b.classList.toggle('on', k === i);
+      if (k === i) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
   }
   function play(){ stop(); timer = setInterval(() => show(i+1), 3600); }
   function stop(){ if (timer) clearInterval(timer); }
@@ -912,9 +992,11 @@ setTimeout(() => document.querySelectorAll('.rv').forEach(el => el.classList.add
   function set(n){
     if (n === cur) return;
     cur = n;
-    steps.forEach((s,k) => s.classList.toggle('on', k === n));
+    steps.forEach((s,k) => { s.classList.toggle('on', k === n);
+      s.setAttribute('aria-hidden', k === n ? 'false' : 'true'); });
     devs.forEach((d,k) => d.classList.toggle('on', k === n));
-    bars.forEach((b,k) => b.classList.toggle('on', k === n));
+    bars.forEach((b,k) => { b.classList.toggle('on', k === n);
+      if (k === n) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current'); });
   }
   if (wide()) {
     const upd = () => {
@@ -963,16 +1045,24 @@ document.querySelectorAll('[data-n]').forEach(el => {
   const steps = [...sec.querySelectorAll('.dstep')];
   const shots = [...sec.querySelectorAll('.appbody .shot')];
   const prog = document.getElementById('dprog');
-  prog.innerHTML = steps.map((_, i) => '<i' + (i === 0 ? ' class="on"' : '') + '></i>').join('');
+  prog.innerHTML = steps.map((s, i) => {
+    const n = (s.querySelector('.n') ? s.querySelector('.n').textContent : '').trim();
+    const t = (s.querySelector('h3') ? s.querySelector('h3').textContent : '').trim();
+    return '<button type="button"' + (i === 0 ? ' class="on" aria-current="true"' : '') +
+           ' aria-label="' + n + ' ' + t + '"></button>';
+  }).join('');
   const bars = [...prog.children];
   const wide = () => innerWidth > 900;
   let cur = -1;
   function set(n){
     if (n === cur) return;
     cur = n;
-    steps.forEach((el, i) => el.classList.toggle('on', i === n));
-    shots.forEach((el, i) => el.classList.toggle('on', i === n));
-    bars.forEach((el, i) => el.classList.toggle('on', i === n));
+    steps.forEach((el, i) => { el.classList.toggle('on', i === n);
+      el.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
+    shots.forEach((el, i) => { el.classList.toggle('on', i === n);
+      el.setAttribute('aria-hidden', i === n ? 'false' : 'true'); });
+    bars.forEach((el, i) => { el.classList.toggle('on', i === n);
+      if (i === n) el.setAttribute('aria-current','true'); else el.removeAttribute('aria-current'); });
   }
   if (wide()) {
     const upd = () => {
@@ -1002,7 +1092,7 @@ document.querySelectorAll('[data-n]').forEach(el => {
   function set(n){
     if (n === cur || n < 0 || n >= tls.length) return;
     cur = n;
-    tls.forEach((el,i)=>el.classList.toggle('on', i===n));
+    tls.forEach((el,i)=>{ el.classList.toggle('on', i===n); el.setAttribute('aria-pressed', i===n?'true':'false'); });
     notes.forEach((el,i)=>el.classList.toggle('on', i===n));
   }
   tls.forEach((el,i)=>{ el.addEventListener('click', ()=>set(i)); });
@@ -1020,6 +1110,34 @@ document.querySelectorAll('[data-n]').forEach(el => {
   }
 })();
 
+/* ───── 顶栏跟随：滚到哪一节，nav 就标哪一节 ───── */
+(function(){
+  const links = [...document.querySelectorAll('.top nav a[href^="#"]')];
+  const map = new Map();
+  links.forEach(a => { const el = document.querySelector(a.getAttribute('href')); if (el) map.set(el, a); });
+  if (!map.size) return;
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.removeAttribute('aria-current'));
+      const a = map.get(e.target);
+      if (a) a.setAttribute('aria-current', 'true');
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  map.forEach((a, el) => io.observe(el));
+})();
+
+/* ───── 回到顶部 ───── */
+(function(){
+  const btn = document.getElementById('totop');
+  if (!btn) return;
+  btn.addEventListener('click', () => scrollTo({top:0, behavior:'smooth'}));
+  const upd = () => btn.classList.toggle('on', scrollY > 1200);
+  addEventListener('scroll', upd, {passive:true});
+  upd();
+})();
+
 </script>
+<footer style="text-align:center;font-size:12px;color:#888;padding:24px 0"><a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener" style="color:#888;text-decoration:none">皖ICP备2026044159号-1</a></footer>
 </body>
 </html>
