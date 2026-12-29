@@ -134,6 +134,17 @@ td.say{color:var(--ink);white-space:normal}
     <tr><td class="say">“Change this line of code, only this spot”</td><td>Locates and replaces, bounded and revertible</td><td>No fear of the whole file being rewritten</td></tr>
   </table>
 
+  <h3 class="grp">Team and tools</h3>
+  <table>
+    <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
+    <tr><td class="say">“Get a few people on this, and show me the plan first”</td><td>Opens a team: the lead splits the job, members work and verify independently; nothing is dispatched until you approve the plan; each worker edits in its own git worktree, and you can read the diff or merge it back</td><td>No splitting and watching the work by hand, and no two workers overwriting each other</td></tr>
+    <tr><td class="say">“Have a few models each propose something, then poke holes in each other”</td><td>Council: each proposes, they critique one another, and one version settles</td><td>No opening three windows to compare</td></tr>
+    <tr><td class="say">“I'm unsure about this step — ask someone steadier to think it over”</td><td>Advisor: at key points asks a stronger model for a second look; advice only, never acts</td><td>No opening another model to start over</td></tr>
+    <tr><td class="say">“Send a helper to look this up”</td><td>Sub-agent: a temp helper for one lookup; gone once done, never dragged into the main chat</td><td>One small thing no longer drags out the whole session</td></tr>
+    <tr><td class="say">“Open a terminal and run this command”</td><td>Runs on this machine from the terminal page; the output stays on the page</td><td>No switching to another terminal app</td></tr>
+    <tr><td class="say">“Rebuild this web page”</td><td>Web replica: opens the page, reads its structure, and rebuilds it as your own</td><td>No copying markup by hand from a blank page</td></tr>
+  </table>
+
   <h3 class="grp">Lookups</h3>
   <table>
     <tr><th>You can say</th><th>What happens</th><th>The bother it saves</th></tr>
@@ -147,6 +158,8 @@ td.say{color:var(--ink);white-space:normal}
     <tr><td class="say">“Remind me to call the client at ten tomorrow”</td><td>Parses the time, writes the schedule, notifies you</td><td>No alarm plus a note somewhere else</td></tr>
     <tr><td class="say">“I'm in Shanghai next week, keep an eye on the timing”</td><td>Recognises place and time, adds the travel margin</td><td>No working out when to leave by hand</td></tr>
     <tr><td class="say">“What did I do today?”</td><td>Reads today's records, lists them in order</td><td>No reconstructing it afterwards</td></tr>
+    <tr><td class="say">“What did this month cost”</td><td>The Usage page lists daily usage and cost</td><td>No tallying it yourself</td></tr>
+    <tr><td class="say">“What have you been learning, and what changed”</td><td>The Growth page logs what it learned and how it changed, day by day</td><td>No digging back through old chats</td></tr>
   </table>
 
   <h3 class="grp">Phone and other screens</h3>
@@ -194,7 +207,7 @@ aspect ratio, or re-render after a one-line change. Reference-video remakes are 
   </div>
   <div class="card">
     <h3>Does it speak too often, or too rarely?</h3>
-    <p>Adjust it under Settings → Notifications. Proactive frequency follows the relationship — the longer you know each other, the closer the rhythm.</p>
+    <p>Adjust it under Settings → Notifications. It speaks up for a reason — a task result, a due reminder, or something you once mentioned; old things come back only after a long silence. How often follows the relationship; the longer you're together, the closer it gets.</p>
   </div>
   <div class="card">
     <h3>Can I keep it from getting file access?</h3>

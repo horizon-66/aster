@@ -134,6 +134,17 @@ td.say{color:var(--ink);white-space:normal}
     <tr><td class="say">「改一下这行代码，只改这一处」</td><td>定位后替换，改动范围可控，可回滚</td><td>不必担心整篇被重写</td></tr>
   </table>
 
+  <h3 class="grp">团队与工具</h3>
+  <table>
+    <tr><th>你可以这么说</th><th>背后发生了什么</th><th>省掉的麻烦</th></tr>
+    <tr><td class="say">「找几个人一起把这件事办了，先出个方案给我看」</td><td>开一个团队任务：组长拆解、组员分头干活、独立验收；方案经你点头才派活；每个 worker 各在自己的 git 工作树里改，可看 diff、可合回</td><td>不必自己拆活盯进度，也不怕组员改同一个文件互相踩</td></tr>
+    <tr><td class="say">「让几家模型各自出个方案，再互相挑毛病」</td><td>议事：各家分头出方案、互相挑漏，收成一版</td><td>不必开几个窗口自己来回比对</td></tr>
+    <tr><td class="say">「这一步拿不准，帮我叫个更稳的再想一遍」</td><td>顾问：关键节点问一次更强的模型，只回建议，不动手</td><td>不必自己开另一个模型重来一局</td></tr>
+    <tr><td class="say">「叫个小助手去查一下这个」</td><td>子 Agent：临时拉一个，查完就散，不拖进主对话</td><td>不必把一件小事拖长整场</td></tr>
+    <tr><td class="say">「打开终端，跑一下这条命令」</td><td>终端页在本机执行，输出留在页面上</td><td>不必切到别的终端软件</td></tr>
+    <tr><td class="say">「把这个网页照着做一个」</td><td>网页复刻：打开页面、看清结构，照着生成自己的页面</td><td>不必从空白页一点点抄</td></tr>
+  </table>
+
   <h3 class="grp">做片子<span class="tag">内测</span></h3>
   <table>
     <tr><th>你可以这么说</th><th>背后发生了什么</th><th>省掉的麻烦</th></tr>
@@ -157,6 +168,8 @@ td.say{color:var(--ink);white-space:normal}
     <tr><td class="say">「明天十点提醒我给客户回电话」</td><td>识别时间，写入日程，到点推送</td><td>不必自己设闹钟再记在别处</td></tr>
     <tr><td class="say">「下周去上海出差，帮我看着点时间」</td><td>认出地点与时间，提前计入路程</td><td>不必自己算提前多久出门</td></tr>
     <tr><td class="say">「今天都干了些什么」</td><td>读当天记录，按时序列出</td><td>不必事后回忆</td></tr>
+    <tr><td class="say">「这个月用了多少」</td><td>用量页按日列出用量与花费</td><td>不必自己记账</td></tr>
+    <tr><td class="say">「最近在学什么、变了什么」</td><td>成长页每天记下学到的事与自己的变化</td><td>不必翻聊天记录去找</td></tr>
   </table>
 
   <h3 class="grp">手机与多端</h3>
@@ -201,7 +214,7 @@ td.say{color:var(--ink);white-space:normal}
   </div>
   <div class="card">
     <h3>它主动说话过于频繁或过于稀少？</h3>
-    <p>在「设置 → 通知」中调整。主动的频率随关系而变化，相处越久越密。</p>
+    <p>在「设置 → 通知」中调整。主动的由头来自任务结果、到期提醒，或你提过的事；久未说话时才会想起旧事。频率随关系而变化，相处越久越密。</p>
   </div>
   <div class="card">
     <h3>能否不给它文件权限？</h3>
@@ -352,7 +365,33 @@ const EN = {
  "首页": "Home",
  "隐私政策": "Privacy",
  "用户协议": "Terms",
- "© 2026 Aster · 记忆与情绪存于本机": "© 2026 Aster · memory and mood stay on this machine"
+ "© 2026 Aster · 记忆与情绪存于本机": "© 2026 Aster · memory and mood stay on this machine",
+ "团队与工具": "Team and tools",
+ "「找几个人一起把这件事办了，先出个方案给我看」": "“Get a few people on this, and show me the plan first”",
+ "开一个团队任务：组长拆解、组员分头干活、独立验收；方案经你点头才派活；每个 worker 各在自己的 git 工作树里改，可看 diff、可合回": "Opens a team: the lead splits the job, members work and verify independently; nothing is dispatched until you approve the plan; each worker edits in its own git worktree, and you can read the diff or merge it back",
+ "不必自己拆活盯进度，也不怕组员改同一个文件互相踩": "No splitting and watching the work by hand, and no two workers overwriting each other",
+ "「让几家模型各自出个方案，再互相挑毛病」": "“Have a few models each propose something, then poke holes in each other”",
+ "议事：各家分头出方案、互相挑漏，收成一版": "Council: each proposes, they critique one another, and one version settles",
+ "不必开几个窗口自己来回比对": "No opening three windows to compare",
+ "「这一步拿不准，帮我叫个更稳的再想一遍」": "“I'm unsure about this step — ask someone steadier to think it over”",
+ "顾问：关键节点问一次更强的模型，只回建议，不动手": "Advisor: at key points asks a stronger model for a second look; advice only, never acts",
+ "不必自己开另一个模型重来一局": "No opening another model to start over",
+ "「叫个小助手去查一下这个」": "“Send a helper to look this up”",
+ "子 Agent：临时拉一个，查完就散，不拖进主对话": "Sub-agent: a temp helper for one lookup; gone once done, never dragged into the main chat",
+ "不必把一件小事拖长整场": "One small thing no longer drags out the whole session",
+ "「打开终端，跑一下这条命令」": "“Open a terminal and run this command”",
+ "终端页在本机执行，输出留在页面上": "Runs on this machine from the terminal page; the output stays on the page",
+ "不必切到别的终端软件": "No switching to another terminal app",
+ "「把这个网页照着做一个」": "“Rebuild this web page”",
+ "网页复刻：打开页面、看清结构，照着生成自己的页面": "Web replica: opens the page, reads its structure, and rebuilds it as your own",
+ "不必从空白页一点点抄": "No copying markup by hand from a blank page",
+ "「这个月用了多少」": "“What did this month cost”",
+ "用量页按日列出用量与花费": "The Usage page lists daily usage and cost",
+ "不必自己记账": "No tallying it yourself",
+ "「最近在学什么、变了什么」": "“What have you been learning, and what changed”",
+ "成长页每天记下学到的事与自己的变化": "The Growth page logs what it learned and how it changed, day by day",
+ "不必翻聊天记录去找": "No digging back through old chats",
+ "在「设置 → 通知」中调整。主动的由头来自任务结果、到期提醒，或你提过的事；久未说话时才会想起旧事。频率随关系而变化，相处越久越密。": "Adjust it under Settings → Notifications. It speaks up for a reason — a task result, a due reminder, or something you once mentioned; old things come back only after a long silence. How often follows the relationship; the longer you're together, the closer it gets."
 };
 const ORIG = new Map();
 const ZH_BY_TEXT = {};
